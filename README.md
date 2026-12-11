@@ -1,2 +1,4 @@
-# ctr-fotos-ml-stock
-Banco publico de fotos JPG 1200x1200 (Plantillas CTR HD + OE + Limpias) para carga masiva en Mercado Libre Mexico (862 SKUs En Stock)
+# CTR México — Banco Público JPG 1200×1200 En Stock (862 SKUs)
+
+- `plantillas/`: 862 plantillas oficiales CTR® (3 logos HD + Código CTR rojo + SYD + OE + Equipo Original), 1200×1200 `#FFFFFF` JPEG.
+- `limpias/`: 862 fotos limpias 1200×1200 `#FFFFFF` JPEG sin logos ni texto.
