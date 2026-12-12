@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CTR Studio v6.6 — CIOSA · SYD · Plantilla CTR</title>
+  <title>CTR Studio v7.2 — CIOSA · SYD · Plantilla CTR</title>
   <style>
 /* CTR® Studio — Precision Industrial-Automotive Design System */
 :root {
@@ -1710,7 +1710,7 @@ html, body {
         <img id="hdr-logo-left" alt="CTR Suspensión y Dirección" style="height:38px;width:auto;display:block;object-fit:contain;" />
         <img id="hdr-badges-right" alt="OE Est. 1952 y Origen de Corea del Sur" style="height:38px;width:auto;display:block;object-fit:contain;" />
         <div class="brand-meta" style="border-left:1.5px solid rgba(0,51,90,0.18);padding-left:10px;">
-          <span class="brand-title" style="white-space:nowrap;">CTR Studio v6.6</span>
+          <span class="brand-title" style="white-space:nowrap;">CTR Studio v7.2</span>
           <span class="brand-sub" style="white-space:nowrap;">CIOSA · SYD · Plantilla CTR</span>
         </div>
       </div>
@@ -1962,6 +1962,92 @@ html, body {
       </div>
 
       <!-- Explorador y Asignación Rápida de Códigos SYD (862 En Stock) -->
+      
+      <!-- v7.2 Studio Multi-Background ($0 Free) + Nano Banana 3 API Connector -->
+      <div class="panel-card" id="studio-ai-panel">
+        <div class="panel-header">
+          <div>
+            <h2 class="panel-title">Estudio de Fondos Múltiples ($0 Gratis) + Conexión Nano Banana 3 (API)</h2>
+            <p class="panel-desc">Genera varias fotos de la pieza seleccionada arriba con distintos fondos profesionales (1200×1200 JPG para Fotos #2–#5 de Mercado Libre). Usa los <strong>3 fondos de estudio gratis ($0)</strong>, sube tus propios fondos o conecta tu propia <strong>API Key de Nano Banana 3</strong> solo en tu navegador.</p>
+          </div>
+          <span class="ok-pill" style="white-space:nowrap;">100% Seguro · Clave solo local</span>
+        </div>
+
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px;">
+          <!-- LEFT: Zero-cost Multi-Background Studio -->
+          <div style="background:var(--surface-subtle);border:1px solid var(--ctr-border);border-radius:var(--radius-sm);padding:14px;">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;">
+              <strong style="font-size:13.5px;color:#00335a;">1. Variantes con Fondos de Estudio ($0 MXN · Sin API)</strong>
+              <span style="font-size:11px;font-weight:700;color:#00a650;background:#e6f7ee;padding:2px 8px;border-radius:99px;">GRATIS</span>
+            </div>
+            <p style="font-size:12px;color:var(--ink-secondary);margin:0 0 10px;">Recorta el fondo blanco de la pieza actual automáticamente (sin alterar roscas ni medidas) y la monta con sombra realista sobre cada fondo elegido:</p>
+
+            <div id="studio-bg-grid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px;"></div>
+
+            <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px;">
+              <label class="btn btn-secondary btn-sm" style="cursor:pointer;margin:0;">
+                + Subir tus propios fondos
+                <input type="file" accept="image/*" multiple style="display:none;" onchange="addCustomStudioBackgrounds(this)" />
+              </label>
+              <label style="display:flex;align-items:center;gap:6px;font-size:12px;color:var(--ink);cursor:pointer;">
+                <input type="checkbox" id="studio-with-brand" checked />
+                Incluir 3 logos CTR + códigos CTR/SYD/OE
+              </label>
+            </div>
+
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-primary btn-sm" onclick="generateAllFreeStudioVariants()">Generar Variantes con estos Fondos ($0)</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="btn-dl-all-variants" style="display:none;" onclick="downloadAllStudioVariants()">Descargar Todas (JPG)</button>
+            </div>
+          </div>
+
+          <!-- RIGHT: Direct Nano Banana 3 API Connector -->
+          <div style="background:var(--surface-subtle);border:1px solid var(--ctr-border);border-radius:var(--radius-sm);padding:14px;">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;">
+              <strong style="font-size:13.5px;color:#00335a;">2. Conectar Nano Banana 3 (API de Google AI Studio)</strong>
+              <span id="nb-key-badge" style="font-size:11px;font-weight:700;color:#64748b;background:#e2e8f0;padding:2px 8px;border-radius:99px;">Sin clave</span>
+            </div>
+            <p style="font-size:11.5px;color:var(--ink-secondary);margin:0 0 8px;">🔒 Pega aquí tu clave nueva (<code>AIza...</code> de Google AI Studio o <code>AQ....</code> de Vertex AI). Se guarda <strong>únicamente en tu navegador</strong> y viaja directo a Google; nunca se sube a GitHub.</p>
+
+            <div style="display:flex;gap:6px;margin-bottom:8px;">
+              <input id="nb-api-key" type="password" class="input" style="flex:1;" placeholder="Pega aquí tu nueva API Key (AIza... o AQ....)" autocomplete="off" />
+              <button type="button" class="btn btn-primary btn-sm" onclick="saveNanoBananaKey()">Guardar</button>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="clearNanoBananaKey()">Borrar</button>
+            </div>
+
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px;">
+              <select id="nb-model" class="select" style="font-size:12px;">
+                <option value="gemini-nano-banana-3">Nano Banana 3 (Recomendado)</option>
+                <option value="gemini-nano-banana-2.1">Nano Banana 2.1 (Rápido)</option>
+                <option value="gemini-3.1-flash-image">Nano Banana 2 (Flash Image)</option>
+              </select>
+              <select id="nb-preset" class="select" style="font-size:12px;" onchange="applyNanoPreset()">
+                <option value="gris">Escena: Estudio gris metálico OEM</option>
+                <option value="carbono">Escena: Fibra de carbono + luz roja CTR</option>
+                <option value="taller">Escena: Mesa de taller de agencia Corea</option>
+                <option value="custom">Escena personalizada (editar abajo)</option>
+              </select>
+            </div>
+
+            <textarea id="nb-prompt" class="input" rows="2" style="width:100%;font-size:11.5px;margin-bottom:8px;resize:vertical;">Coloca esta autoparte CTR exactamente sin alterar su forma, roscas, tuerca ni acabado metálico sobre un estudio fotográfico automotriz gris plata minimalista con iluminación suave de agencia y sombra realista en la superficie. Sin texto ni marcas de agua.</textarea>
+
+            <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-primary btn-sm" id="btn-run-nb" style="background:#00335a;" onclick="generateWithNanoBanana()">✨ Generar Foto con Nano Banana</button>
+              <span id="nb-status" style="font-size:11.5px;color:var(--ink-secondary);"></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Output Gallery of Generated Variants -->
+        <div id="studio-results-wrap" style="display:none;margin-top:14px;padding-top:12px;border-top:1px solid var(--ctr-border);">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
+            <strong id="studio-results-title" style="font-size:13px;color:#00335a;">Variantes generadas (1200×1200 JPG)</strong>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="clearStudioResults()">Limpiar galería</button>
+          </div>
+          <div id="studio-results-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;"></div>
+        </div>
+      </div>
+
       <div class="panel-card">
         <div class="panel-header">
           <div>
@@ -2401,6 +2487,11 @@ html, body {
         document.getElementById('tpl-oe-code').value = x[10] || x[7] || '';
         document.getElementById('tpl-vehicle').value = x[5] || '';
         drawTemplate(null, null, true);
+        const _catA = CAT_ASCII_V7[x[3]] || 'Terminales_Direccion';
+        const _ghIm = new Image();
+        _ghIm.crossOrigin = 'anonymous';
+        _ghIm.onload = () => { customUploadedImg = _ghIm; drawTemplate(); };
+        _ghIm.src = `${GH_RAW_V7}/limpias/${_catA}/${x[0]}_limpia_1200x1200.jpg`;
       }
       switchView('templates');
       showToast(`Pieza ${x[0]} cargada en Plantilla CTR`);
@@ -2950,12 +3041,435 @@ html, body {
       showToast(`Descargado CSV con ${rowsData.length} filas (Precio 100% vacío)`);
     }
 
+
+    // === v7.2 Studio Multi-Background ($0 Free) + Nano Banana 3 API Connector ===
+    const STUDIO_BG_DEFAULTS = [
+      { id:'estudio_gris', name:'Estudio Gris', url:`${GH_RAW_V7}/shared/fondos/01_estudio_gris.jpg`, dark:false, floorY:935, checked:true },
+      { id:'carbono_rojo', name:'Carbono + Rojo', url:`${GH_RAW_V7}/shared/fondos/02_carbono_ctr_rojo.jpg`, dark:true, floorY:930, checked:true },
+      { id:'taller_agencia', name:'Taller Agencia', url:`${GH_RAW_V7}/shared/fondos/03_taller_agencia_oe.jpg`, dark:false, floorY:945, checked:true },
+    ];
+    let studioBgList = STUDIO_BG_DEFAULTS.map(b => ({...b}));
+    let studioResults = [];
+
+    const NB_PRESET_PROMPTS = {
+      gris: 'Coloca esta autoparte CTR exactamente sin alterar su forma, roscas, tuerca ni acabado metálico sobre un estudio fotográfico automotriz gris plata minimalista con iluminación suave de agencia y sombra realista en la superficie. Sin texto ni marcas de agua.',
+      carbono: 'Coloca esta autoparte CTR exactamente sin alterar su forma, roscas ni acabado metálico sobre un pedestal oscuro de pizarra y fibra de carbono con una sutil línea de luz roja en el horizonte e iluminación de estudio automotriz premium. Sin texto ni marcas de agua.',
+      taller: 'Coloca esta autoparte CTR exactamente sin alterar su forma, roscas ni acabado metálico sobre una mesa de acero inoxidable cepillado dentro de un taller limpio de agencia automotriz desenfocado al fondo, luz natural de estudio y sombra realista. Sin texto ni marcas de agua.',
+    };
+
+    function renderStudioBgGrid() {
+      const g = document.getElementById('studio-bg-grid');
+      if (!g) return;
+      g.innerHTML = studioBgList.map((b, i) => `
+        <label style="display:block;border:2px solid ${b.checked ? '#3483fa' : '#d8e0ec'};border-radius:8px;padding:4px;background:#fff;cursor:pointer;text-align:center;">
+          <img src="${b.url}" alt="${b.name}" style="width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:5px;display:block;" />
+          <div style="display:flex;align-items:center;justify-content:center;gap:4px;margin-top:4px;font-size:11px;font-weight:700;color:#1e293b;">
+            <input type="checkbox" ${b.checked ? 'checked' : ''} onchange="studioBgList[${i}].checked=this.checked;renderStudioBgGrid();" />
+            <span style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${b.name}</span>
+          </div>
+        </label>
+      `).join('');
+    }
+
+    function addCustomStudioBackgrounds(inp) {
+      const files = Array.from(inp.files || []);
+      if (!files.length) return;
+      files.forEach((f, idx) => {
+        const reader = new FileReader();
+        reader.onload = ev => {
+          studioBgList.push({
+            id: 'custom_' + Date.now() + '_' + idx,
+            name: f.name.replace(/\.[^.]+$/, '').slice(0, 14),
+            url: ev.target.result,
+            dark: false,
+            floorY: 935,
+            checked: true,
+          });
+          renderStudioBgGrid();
+        };
+        reader.readAsDataURL(f);
+      });
+      inp.value = '';
+      showToast(`✓ ${files.length} fondo(s) propio(s) agregado(s)`);
+    }
+
+    function loadCorsImage(src) {
+      return new Promise((resolve, reject) => {
+        const im = new Image();
+        if (!src.startsWith('data:')) im.crossOrigin = 'anonymous';
+        im.onload = () => resolve(im);
+        im.onerror = () => reject(new Error('No se pudo cargar imagen: ' + src));
+        im.src = src;
+      });
+    }
+
+    async function getActivePartImageElement() {
+      if (customUploadedImg && customUploadedImg.complete && customUploadedImg.naturalWidth > 0) {
+        return customUploadedImg;
+      }
+      const f = FEATURED[curFeatured];
+      if (f && f.img) {
+        return await loadCorsImage(f.img);
+      }
+      const ctr = (document.getElementById('tpl-ctr-code').value || '').trim().toUpperCase();
+      const row = STOCK_862.find(x => String(x[0]).toUpperCase() === ctr);
+      if (row) {
+        const cat = CAT_ASCII_V7[row[3]] || 'Terminales_Direccion';
+        return await loadCorsImage(`${GH_RAW_V7}/limpias/${cat}/${ctr}_limpia_1200x1200.jpg`);
+      }
+      throw new Error('Selecciona una pieza CTR o sube una foto arriba primero.');
+    }
+
+    function extractPartCutoutCanvas(imgEl) {
+      // Fast border flood-fill in canvas to remove pure white backdrop while keeping internal metallic highlights!
+      const size = 900;
+      const c = document.createElement('canvas');
+      c.width = size; c.height = size;
+      const ctx = c.getContext('2d', { willReadFrequently: true });
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, size, size);
+      const scale = Math.min(size / imgEl.naturalWidth, size / imgEl.naturalHeight);
+      const dw = Math.round(imgEl.naturalWidth * scale);
+      const dh = Math.round(imgEl.naturalHeight * scale);
+      ctx.drawImage(imgEl, Math.round((size - dw) / 2), Math.round((size - dh) / 2), dw, dh);
+
+      const imgData = ctx.getImageData(0, 0, size, size);
+      const d = imgData.data;
+      const visited = new Uint8Array(size * size);
+      const isExt = new Uint8Array(size * size);
+      const q = new Int32Array(size * size);
+      let qh = 0, qt = 0;
+
+      const isWhite = (pIdx, thr) => {
+        const o = pIdx * 4;
+        const r = d[o], g = d[o + 1], b = d[o + 2];
+        const mx = r > g ? (r > b ? r : b) : (g > b ? g : b);
+        const mn = r < g ? (r < b ? r : b) : (g < b ? g : b);
+        return r >= thr && g >= thr && b >= thr && (mx - mn) <= 20;
+      };
+
+      const pushIf = (x, y) => {
+        const idx = y * size + x;
+        if (!visited[idx] && isWhite(idx, 224)) {
+          visited[idx] = 1; isExt[idx] = 1; q[qt++] = idx;
+        }
+      };
+      for (let x = 0; x < size; x++) { pushIf(x, 0); pushIf(x, size - 1); }
+      for (let y = 0; y < size; y++) { pushIf(0, y); pushIf(size - 1, y); }
+
+      while (qh < qt) {
+        const idx = q[qh++];
+        const x = idx % size, y = (idx - x) / size;
+        if (x > 0) { const n = idx - 1; if (!visited[n] && isWhite(n, 236)) { visited[n] = 1; isExt[n] = 1; q[qt++] = n; } }
+        if (x < size - 1) { const n = idx + 1; if (!visited[n] && isWhite(n, 236)) { visited[n] = 1; isExt[n] = 1; q[qt++] = n; } }
+        if (y > 0) { const n = idx - size; if (!visited[n] && isWhite(n, 236)) { visited[n] = 1; isExt[n] = 1; q[qt++] = n; } }
+        if (y < size - 1) { const n = idx + size; if (!visited[n] && isWhite(n, 236)) { visited[n] = 1; isExt[n] = 1; q[qt++] = n; } }
+      }
+
+      let minX = size, minY = size, maxX = 0, maxY = 0;
+      for (let i = 0; i < size * size; i++) {
+        const o = i * 4;
+        if (isExt[i]) {
+          d[o + 3] = 0;
+        } else {
+          // Soft edge decontamination on pixels adjacent to exterior
+          const x = i % size, y = (i - x) / size;
+          const adjExt = (x > 0 && isExt[i - 1]) || (x < size - 1 && isExt[i + 1]) || (y > 0 && isExt[i - size]) || (y < size - 1 && isExt[i + size]);
+          if (adjExt) {
+            const lum = (d[o] + d[o + 1] + d[o + 2]) / 3;
+            if (lum > 205) {
+              const af = Math.max(0.15, Math.min(1, (240 - lum) / 35));
+              d[o] = Math.max(0, Math.min(255, Math.round((d[o] - 255 * (1 - af)) / af)));
+              d[o + 1] = Math.max(0, Math.min(255, Math.round((d[o + 1] - 255 * (1 - af)) / af)));
+              d[o + 2] = Math.max(0, Math.min(255, Math.round((d[o + 2] - 255 * (1 - af)) / af)));
+              d[o + 3] = Math.round(af * 255);
+            }
+          }
+          if (d[o + 3] > 20) {
+            if (x < minX) minX = x; if (x > maxX) maxX = x;
+            if (y < minY) minY = y; if (y > maxY) maxY = y;
+          }
+        }
+      }
+      ctx.putImageData(imgData, 0, 0);
+      if (maxX <= minX || maxY <= minY) return c;
+      const out = document.createElement('canvas');
+      out.width = maxX - minX + 1; out.height = maxY - minY + 1;
+      out.getContext('2d').drawImage(c, minX, minY, out.width, out.height, 0, 0, out.width, out.height);
+      return out;
+    }
+
+    function drawStudioOverlayBranding(ctx, dark) {
+      const ctr = (document.getElementById('tpl-ctr-code').value || '').trim().toUpperCase();
+      const syd = (document.getElementById('tpl-syd-code').value || '').trim();
+      const oe = (document.getElementById('tpl-oe-code').value || '').trim();
+      const veh = (document.getElementById('tpl-vehicle').value || '').trim();
+      const foot = (document.getElementById('tpl-footer').value || 'Equipo Original').trim();
+
+      // Top glass logo bar
+      ctx.save();
+      ctx.fillStyle = dark ? 'rgba(255,255,255,0.95)' : 'rgba(255,255,255,0.88)';
+      ctx.strokeStyle = 'rgba(220,226,236,0.9)';
+      ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.roundRect(36, 26, 1128, 128, 22); ctx.fill(); ctx.stroke();
+      if (ctrLogoImg.complete && ctrLogoImg.naturalWidth) {
+        const lh = 84, lw = Math.round(ctrLogoImg.naturalWidth * (lh / ctrLogoImg.naturalHeight));
+        ctx.drawImage(ctrLogoImg, 64, 90 - lh / 2, lw, lh);
+      }
+      if (ctrBadgesImg.complete && ctrBadgesImg.naturalWidth) {
+        const rh = 96, rw = Math.round(ctrBadgesImg.naturalWidth * (rh / ctrBadgesImg.naturalHeight));
+        ctx.drawImage(ctrBadgesImg, 1136 - rw, 90 - rh / 2, rw, rh);
+      }
+
+      // Bottom glass info bar
+      if (ctr) {
+        ctx.fillStyle = dark ? 'rgba(14,24,42,0.90)' : 'rgba(255,255,255,0.92)';
+        ctx.strokeStyle = dark ? 'rgba(200,16,46,0.88)' : 'rgba(210,218,230,0.95)';
+        ctx.beginPath(); ctx.roundRect(36, 1018, 1128, 148, 20); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#c8102e';
+        ctx.beginPath(); ctx.roundRect(36, 1018, 14, 148, 8); ctx.fill();
+
+        ctx.textAlign = 'left'; ctx.textBaseline = 'top';
+        ctx.fillStyle = dark ? '#ff485c' : '#c8102e';
+        ctx.font = '700 34px Inter, Arial, sans-serif';
+        ctx.fillText(`Código CTR ${ctr}${veh ? ' · ' + veh : ''}`.slice(0, 48), 72, 1036);
+
+        const parts = [];
+        if (syd) parts.push('SYD: ' + syd.split('/')[0].trim());
+        if (oe) parts.push('OE: ' + oe.split('/')[0].trim());
+        ctx.fillStyle = dark ? '#f1f5f9' : '#111827';
+        ctx.font = '700 24px Inter, Arial, sans-serif';
+        ctx.fillText((parts.join('   |   ') || 'Calidad Equipo Original (OE)').slice(0, 62), 72, 1084);
+
+        ctx.fillStyle = dark ? '#bac6da' : '#4b5563';
+        ctx.font = '700 20px Inter, Arial, sans-serif';
+        ctx.fillText(`${foot} · Fabricado en Corea del Sur`, 72, 1122);
+      }
+      ctx.restore();
+    }
+
+    function pushStudioResult(label, dataUrl, filename) {
+      studioResults.unshift({ label, dataUrl, filename });
+      renderStudioResults();
+    }
+
+    function renderStudioResults() {
+      const wrap = document.getElementById('studio-results-wrap');
+      const grid = document.getElementById('studio-results-grid');
+      const btnAll = document.getElementById('btn-dl-all-variants');
+      if (!studioResults.length) {
+        wrap.style.display = 'none';
+        if (btnAll) btnAll.style.display = 'none';
+        return;
+      }
+      wrap.style.display = 'block';
+      if (btnAll) btnAll.style.display = 'inline-flex';
+      document.getElementById('studio-results-title').textContent = `Variantes generadas (${studioResults.length} fotos · 1200×1200 JPG)`;
+      grid.innerHTML = studioResults.map((r, i) => `
+        <div style="border:1px solid var(--ctr-border);border-radius:10px;padding:8px;background:#fff;text-align:center;">
+          <img src="${r.dataUrl}" alt="${r.label}" style="width:100%;aspect-ratio:1/1;object-fit:contain;border-radius:6px;display:block;cursor:zoom-in;" onclick="document.getElementById('lb-title').textContent=${JSON.stringify(r.label)};document.getElementById('lb-img').src=studioResults[${i}].dataUrl;document.getElementById('lightbox').classList.add('open');" />
+          <div style="font-size:12px;font-weight:700;color:#00335a;margin:6px 0 4px;">${r.label}</div>
+          <button type="button" class="btn btn-primary btn-sm" style="width:100%;" onclick="downloadStudioResult(${i})">Descargar JPG 1200×1200</button>
+        </div>
+      `).join('');
+    }
+
+    function downloadStudioResult(i) {
+      const r = studioResults[i]; if (!r) return;
+      const a = document.createElement('a'); a.href = r.dataUrl; a.download = r.filename; a.click();
+    }
+
+    async function downloadAllStudioVariants() {
+      for (let i = 0; i < studioResults.length; i++) {
+        downloadStudioResult(i);
+        await new Promise(res => setTimeout(res, 180));
+      }
+      showToast(`Descargadas ${studioResults.length} variantes JPG 1200×1200`);
+    }
+
+    function clearStudioResults() { studioResults = []; renderStudioResults(); }
+
+    async function generateAllFreeStudioVariants() {
+      const selected = studioBgList.filter(b => b.checked);
+      if (!selected.length) return showToast('Marca al menos 1 fondo primero');
+      const ctr = (document.getElementById('tpl-ctr-code').value || 'CTR').trim().toUpperCase();
+      const withBrand = document.getElementById('studio-with-brand').checked;
+      showToast('Recortando pieza y generando variantes HD...');
+      try {
+        const partImg = await getActivePartImageElement();
+        const cutout = extractPartCutoutCanvas(partImg);
+        for (const bg of selected) {
+          const bgIm = await loadCorsImage(bg.url);
+          const out = document.createElement('canvas');
+          out.width = 1200; out.height = 1200;
+          const ctx = out.getContext('2d');
+          ctx.drawImage(bgIm, 0, 0, 1200, 1200);
+
+          const scale = Math.min(820 / cutout.width, 560 / cutout.height);
+          const nw = Math.round(cutout.width * scale), nh = Math.round(cutout.height * scale);
+          const px = Math.round((1200 - nw) / 2);
+          const py = Math.max(withBrand ? 185 : 110, (bg.floorY || 935) - nh);
+
+          // Dual soft floor shadow
+          ctx.save();
+          ctx.filter = 'blur(22px)';
+          ctx.fillStyle = bg.dark ? 'rgba(0,0,0,0.58)' : 'rgba(0,0,0,0.34)';
+          ctx.beginPath();
+          ctx.ellipse(600, py + nh - 4, nw * 0.44, Math.max(18, nh * 0.08), 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+
+          ctx.save();
+          ctx.shadowColor = bg.dark ? 'rgba(0,0,0,0.65)' : 'rgba(0,0,0,0.32)';
+          ctx.shadowBlur = 24;
+          ctx.shadowOffsetY = 14;
+          ctx.drawImage(cutout, px, py, nw, nh);
+          ctx.restore();
+
+          if (withBrand) drawStudioOverlayBranding(ctx, bg.dark);
+          const dataUrl = out.toDataURL('image/jpeg', 0.92);
+          pushStudioResult(`${ctr} · ${bg.name} ($0)`, dataUrl, `${ctr}_${bg.id}_1200x1200.jpg`);
+        }
+        showToast(`✓ ${selected.length} variantes HD listas para descargar ($0 MXN)`);
+      } catch (e) {
+        showToast('Error: ' + (e.message || e));
+      }
+    }
+
+    // Nano Banana 3 Direct Browser Connector (Key stored ONLY in localStorage)
+    function refreshNanoKeyUi() {
+      const k = localStorage.getItem('ctr_nb_api_key') || '';
+      const inp = document.getElementById('nb-api-key');
+      const b = document.getElementById('nb-key-badge');
+      if (inp && k && !inp.value) inp.value = k;
+      if (b) {
+        if (k) {
+          b.textContent = 'Conectada en tu navegador ✓';
+          b.style.color = '#007a3d'; b.style.background = '#e6f7ee';
+        } else {
+          b.textContent = 'Sin clave';
+          b.style.color = '#64748b'; b.style.background = '#e2e8f0';
+        }
+      }
+    }
+
+    function saveNanoBananaKey() {
+      const v = (document.getElementById('nb-api-key').value || '').trim();
+      if (!v) return showToast('Pega tu API Key primero');
+      localStorage.setItem('ctr_nb_api_key', v);
+      refreshNanoKeyUi();
+      showToast('✓ Clave guardada solo en tu navegador (localStorage)');
+    }
+
+    function clearNanoBananaKey() {
+      localStorage.removeItem('ctr_nb_api_key');
+      const inp = document.getElementById('nb-api-key');
+      if (inp) inp.value = '';
+      refreshNanoKeyUi();
+      showToast('Clave borrada de tu navegador');
+    }
+
+    function applyNanoPreset() {
+      const p = document.getElementById('nb-preset').value;
+      if (NB_PRESET_PROMPTS[p]) document.getElementById('nb-prompt').value = NB_PRESET_PROMPTS[p];
+    }
+
+    async function generateWithNanoBanana() {
+      const key = (document.getElementById('nb-api-key').value || localStorage.getItem('ctr_nb_api_key') || '').trim();
+      const st = document.getElementById('nb-status');
+      const btn = document.getElementById('btn-run-nb');
+      if (!key) return showToast('Primero pega y guarda tu API Key arriba');
+      localStorage.setItem('ctr_nb_api_key', key);
+      refreshNanoKeyUi();
+
+      const model = document.getElementById('nb-model').value;
+      const prompt = (document.getElementById('nb-prompt').value || '').trim();
+      const ctr = (document.getElementById('tpl-ctr-code').value || 'CTR').trim().toUpperCase();
+      const withBrand = document.getElementById('studio-with-brand').checked;
+
+      btn.disabled = true;
+      st.textContent = 'Enviando pieza real a Nano Banana...';
+      try {
+        const partImg = await getActivePartImageElement();
+        const tmp = document.createElement('canvas');
+        tmp.width = 1024; tmp.height = 1024;
+        const tctx = tmp.getContext('2d');
+        tctx.fillStyle = '#ffffff'; tctx.fillRect(0, 0, 1024, 1024);
+        const sc = Math.min(960 / partImg.naturalWidth, 960 / partImg.naturalHeight);
+        const dw = Math.round(partImg.naturalWidth * sc), dh = Math.round(partImg.naturalHeight * sc);
+        tctx.drawImage(partImg, Math.round((1024 - dw) / 2), Math.round((1024 - dh) / 2), dw, dh);
+        const b64 = tmp.toDataURL('image/jpeg', 0.90).split(',')[1];
+
+        const isVertexKey = key.startsWith('AQ.');
+        const endpoint = isVertexKey
+          ? `https://aiplatform.googleapis.com/v1/publishers/google/models/${encodeURIComponent(model)}:generateContent`
+          : `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;
+
+        const payload = {
+          contents: [{
+            role: 'user',
+            parts: [
+              { inlineData: { mimeType: 'image/jpeg', data: b64 } },
+              { text: 'Generate a 1:1 square commercial product photograph. ' + prompt }
+            ]
+          }],
+          generationConfig: {
+            responseModalities: ['TEXT', 'IMAGE'],
+            imageConfig: { aspectRatio: '1:1' }
+          }
+        };
+
+        const resp = await fetch(endpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
+          body: JSON.stringify(payload)
+        });
+        const data = await resp.json();
+        if (!resp.ok) {
+          const msg = data?.error?.message || `HTTP ${resp.status}`;
+          if (resp.status === 429) {
+            throw new Error('Tu proyecto sigue en Nivel gratuito (cuota 0 para Nano Banana). Activa Facturación en Google AI Studio o usa el modo Gratis ($0) de la izquierda.');
+          }
+          if (resp.status === 401 || resp.status === 403) {
+            throw new Error('Clave API inválida o sin permisos (' + msg + ').');
+          }
+          throw new Error(msg);
+        }
+
+        const parts = data?.candidates?.[0]?.content?.parts || [];
+        const imgPart = parts.find(p => !p.thought && (p.inlineData?.data || p.inline_data?.data));
+        if (!imgPart) throw new Error('Nano Banana no devolvió imagen en esta respuesta.');
+        const idata = imgPart.inlineData || imgPart.inline_data;
+        const genUrl = `data:${idata.mimeType || idata.mime_type || 'image/png'};base64,${idata.data}`;
+        const genIm = await loadCorsImage(genUrl);
+
+        // Normalize strictly to 1200x1200 JPG + optional CTR logos
+        const out = document.createElement('canvas');
+        out.width = 1200; out.height = 1200;
+        const ctx = out.getContext('2d');
+        ctx.drawImage(genIm, 0, 0, 1200, 1200);
+        if (withBrand) drawStudioOverlayBranding(ctx, document.getElementById('nb-preset').value === 'carbono');
+
+        const finalJpg = out.toDataURL('image/jpeg', 0.92);
+        pushStudioResult(`✨ ${ctr} · Nano Banana (${model})`, finalJpg, `${ctr}_NanoBanana_1200x1200.jpg`);
+        st.textContent = '✓ Imagen generada 1200×1200 JPG';
+        showToast('✨ Foto generada con Nano Banana lista abajo');
+      } catch (e) {
+        st.textContent = '⚠️ ' + (e.message || e);
+        showToast('Error Nano Banana: ' + (e.message || e));
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
     populateFeatured();
     loadFeatured(0);
     renderStockTable();
     renderDrive();
     updatePricing();
     renderMatrix();
+    renderStudioBgGrid();
+    refreshNanoKeyUi();
   </script>
 </body>
 </html>
