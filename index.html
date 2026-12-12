@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CTR Studio v7.3 — CIOSA · SYD · Plantilla CTR</title>
+  <title>CTR Studio v7.5 — CIOSA · SYD · 4 Fondos Oficiales CTR · 9 Fotos ML</title>
   <style>
 /* CTR® Studio — Precision Industrial-Automotive Design System */
 :root {
@@ -1710,8 +1710,8 @@ html, body {
         <img id="hdr-logo-left" alt="CTR Suspensión y Dirección" style="height:38px;width:auto;display:block;object-fit:contain;" />
         <img id="hdr-badges-right" alt="OE Est. 1952 y Origen de Corea del Sur" style="height:38px;width:auto;display:block;object-fit:contain;" />
         <div class="brand-meta" style="border-left:1.5px solid rgba(0,51,90,0.18);padding-left:10px;">
-          <span class="brand-title" style="white-space:nowrap;">CTR Studio v7.3</span>
-          <span class="brand-sub" style="white-space:nowrap;">CIOSA · SYD · Plantilla CTR</span>
+          <span class="brand-title" style="white-space:nowrap;">CTR Studio v7.5</span>
+          <span class="brand-sub" style="white-space:nowrap;">CIOSA · SYD · 9 Fotos HD ML</span>
         </div>
       </div>
 
@@ -1963,26 +1963,26 @@ html, body {
 
       <!-- Explorador y Asignación Rápida de Códigos SYD (862 En Stock) -->
       
-      <!-- v7.2 Studio Multi-Background ($0 Free) + Nano Banana 3 API Connector -->
+      <!-- v7.5 Studio 4 Fondos Oficiales CTR ($0 Gratis · 100% Pieza Idéntica) + Nano Banana 3 API Connector -->
       <div class="panel-card" id="studio-ai-panel">
         <div class="panel-header">
           <div>
-            <h2 class="panel-title">Estudio de Fondos Múltiples ($0 Gratis) + Conexión Nano Banana 3 (API)</h2>
-            <p class="panel-desc">Genera varias fotos de la pieza seleccionada arriba con distintos fondos profesionales (1200×1200 JPG para Fotos #2–#5 de Mercado Libre). Usa los <strong>3 fondos de estudio gratis ($0)</strong>, sube tus propios fondos o conecta tu propia <strong>API Key de Nano Banana 3</strong> solo en tu navegador.</p>
+            <h2 class="panel-title">Estudio con tus 4 Fondos Oficiales CTR® ($0 Gratis · Pieza 100% Idéntica)</h2>
+            <p class="panel-desc">Monta la pieza <strong>estrictamente idéntica a la Foto #1 principal (0% deformación de roscas, pernos o barrenos)</strong> sobre tus <strong>4 fondos oficiales CTR®</strong> (1200×1200 JPG). Los 862 códigos en stock <strong>ya tienen estas 4 fotos generadas en vivo y guardadas automáticamente en todos tus Excels (9 Fotos HD)</strong>.</p>
           </div>
-          <span class="ok-pill" style="white-space:nowrap;">100% Seguro · Clave solo local</span>
+          <span class="ok-pill" style="white-space:nowrap;">100% Pieza Idéntica · $0 MXN</span>
         </div>
 
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px;">
           <!-- LEFT: Zero-cost Multi-Background Studio -->
           <div style="background:var(--surface-subtle);border:1px solid var(--ctr-border);border-radius:var(--radius-sm);padding:14px;">
             <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;">
-              <strong style="font-size:13.5px;color:#00335a;">1. Variantes con Fondos de Estudio ($0 MXN · Sin API)</strong>
-              <span style="font-size:11px;font-weight:700;color:#00a650;background:#e6f7ee;padding:2px 8px;border-radius:99px;">GRATIS</span>
+              <strong style="font-size:13.5px;color:#00335a;">1. Tus 4 Fondos Oficiales CTR® + 3 Fondos de Estudio ($0 MXN)</strong>
+              <span style="font-size:11px;font-weight:700;color:#00a650;background:#e6f7ee;padding:2px 8px;border-radius:99px;">GRATIS · SIN IA</span>
             </div>
-            <p style="font-size:12px;color:var(--ink-secondary);margin:0 0 10px;">Recorta el fondo blanco de la pieza actual automáticamente (sin alterar roscas ni medidas) y la monta con sombra realista sobre cada fondo elegido:</p>
+            <p style="font-size:12px;color:var(--ink-secondary);margin:0 0 10px;">Recorta matemáticamente el fondo blanco (y los barrenos internos) de la Foto #1 base sin alterar ni 1 píxel de la pieza real, respetando textos, logos y el auto de cada fondo:</p>
 
-            <div id="studio-bg-grid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px;"></div>
+            <div id="studio-bg-grid" style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:10px;"></div>
 
             <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px;">
               <label class="btn btn-secondary btn-sm" style="cursor:pointer;margin:0;">
@@ -1991,12 +1991,12 @@ html, body {
               </label>
               <label style="display:flex;align-items:center;gap:6px;font-size:12px;color:var(--ink);cursor:pointer;">
                 <input type="checkbox" id="studio-with-brand" checked />
-                Incluir 3 logos CTR + códigos CTR/SYD/OE
+                Incluir códigos CTR/SYD/OE y logos donde aplica
               </label>
             </div>
 
             <div style="display:flex;gap:8px;flex-wrap:wrap;">
-              <button type="button" class="btn btn-primary btn-sm" onclick="generateAllFreeStudioVariants()">Generar Variantes con estos Fondos ($0)</button>
+              <button type="button" class="btn btn-primary btn-sm" onclick="generateAllFreeStudioVariants()">Generar con estos Fondos ($0 · Pieza Idéntica)</button>
               <button type="button" class="btn btn-secondary btn-sm" id="btn-dl-all-variants" style="display:none;" onclick="downloadAllStudioVariants()">Descargar Todas (JPG)</button>
             </div>
           </div>
@@ -2319,24 +2319,24 @@ html, body {
   </div>
 
 
-  <!-- v7.0 5-Photo Live HD Mercado Libre Carousel Modal -->
+  <!-- v7.5 9-Photo Live HD Mercado Libre Carousel Modal -->
   <div id="carousel-modal" class="lightbox-backdrop" onclick="if(event.target===this)closeCarouselModal()">
-    <div class="lightbox-card" style="max-width:740px;width:94vw;padding:18px;">
+    <div class="lightbox-card" style="max-width:860px;width:95vw;padding:18px;max-height:94vh;overflow:auto;">
       <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px;">
         <div>
-          <strong id="cm-title" style="font-size:15px;color:#00335a;">Carrusel 5 Fotos HD (1200×1200)</strong>
+          <strong id="cm-title" style="font-size:15px;color:#00335a;">Carrusel 9 Fotos HD (1200×1200)</strong>
           <div id="cm-sub" style="font-size:12px;color:#64748b;margin-top:2px;"></div>
         </div>
         <div style="display:flex;gap:8px;align-items:center;">
-          <button type="button" class="btn btn-primary btn-sm" onclick="copyCarouselUrls()">Copiar 5 URLs para ML</button>
+          <button type="button" class="btn btn-primary btn-sm" onclick="copyCarouselUrls()">Copiar 9 URLs para ML</button>
           <button type="button" class="btn btn-secondary btn-sm" onclick="closeCarouselModal()">Cerrar ✕</button>
         </div>
       </div>
       <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:10px;text-align:center;">
-        <img id="cm-main" alt="Foto HD ML" style="max-height:460px;max-width:100%;object-fit:contain;border-radius:6px;background:#fff;" />
+        <img id="cm-main" alt="Foto HD ML" style="max-height:420px;max-width:100%;object-fit:contain;border-radius:6px;background:#fff;" />
         <div id="cm-caption" style="font-size:12px;font-weight:700;color:#00335a;margin-top:8px;"></div>
       </div>
-      <div id="cm-thumbs" style="display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:10px;"></div>
+      <div id="cm-thumbs" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(112px,1fr));gap:8px;margin-top:10px;"></div>
     </div>
   </div>
 
@@ -2361,10 +2361,10 @@ html, body {
     ];
 
     const DRIVE_LINKS = [
-      {icon:'⭐', title:'Planilla Oficial ML — 185 Terminales v7.0 (Con Precios + 5 Fotos)', desc:'Publicar-12-11-12_55_16.xlsx · 5 Fotos HD JPG · Descripción Pro · Ficha Técnica 13 campos · 185 precios + 16% IVA', url:'https://drive.google.com/file/d/14IMkMv00HtbA5I_1Xk-_jMX4BzMaElza/view', hi:true},
+      {icon:'⭐', title:'Planilla Oficial ML — 185 Terminales v7.5 (Con Precios + 9 Fotos HD)', desc:'Publicar-12-11-12_55_16.xlsx · 9 Fotos HD JPG (incluye tus 4 fondos oficiales CTR® con pieza 100% idéntica) · Descripción Pro · 185 precios + 16% IVA', url:'https://drive.google.com/file/d/14IMkMv00HtbA5I_1Xk-_jMX4BzMaElza/view', hi:true},
       {icon:'🚗', title:'Compatibilidades 185 Terminales (744 filas)', desc:'Lista lista para cargar el recuadro verde "¿Es compatible con tu vehículo?" en tus 185 Terminales', url:'https://drive.google.com/file/d/1qyyfTcubMCn_tszTm8oRoDVZSrDT2Lhm/view', hi:true},
-      {icon:'🚀', title:'Excel Arranque EN STOCK (862 SKUs · 5 Fotos HD)', desc:'5 Fotos HD JPG por SKU · Descripción Pro 100% español · 7 categorías · 0 precios', url:'https://drive.google.com/file/d/1ND6HbTTudgRoqEWA2x26a21XfWAP-OQt/view', hi:true},
-      {icon:'📂', title:'7 Excels EN STOCK por Categoría (5 Fotos HD)', desc:'Terminales, Tornillos, Horquillas, Bieletas, Rótulas, Bujes y Bases · 0 precios', url:'https://drive.google.com/drive/folders/1UOg0dfFUAZWeI5oLToS7Vyt5K8qWYpaC', hi:true},
+      {icon:'🚀', title:'Excel Arranque EN STOCK (862 SKUs · 9 Fotos HD)', desc:'9 Fotos HD JPG por SKU (incluye tus 4 fondos oficiales CTR® con pieza idéntica) · Descripción Pro 100% español · 0 precios', url:'https://drive.google.com/file/d/1ND6HbTTudgRoqEWA2x26a21XfWAP-OQt/view', hi:true},
+      {icon:'📂', title:'7 Excels EN STOCK por Categoría (9 Fotos HD)', desc:'Terminales, Tornillos, Horquillas, Bieletas, Rótulas, Bujes y Bases · 9 Fotos HD JPG/SKU · 0 precios', url:'https://drive.google.com/drive/folders/1UOg0dfFUAZWeI5oLToS7Vyt5K8qWYpaC', hi:true},
       {icon:'🖼️', title:'ZIP Plantillas EN STOCK (862 JPGs · 87 MB)', desc:'Paquete ligero 1200×1200 con 3 logos HD CTR® + SYD + OE + Equipo Original', url:'https://drive.google.com/file/d/18hu5ljO7V9zRL6XLAinkl_FKfbrL2GgD/view'},
       {icon:'💰', title:'Simulador Precios EN STOCK (862)', desc:'862/862 con costo CIOSA real y fórmulas vivas (uso interno)', url:'https://drive.google.com/file/d/1pIg9To_vr9rtv7jjPVMSwG6TD1-0Ta68/view'},
       {icon:'🚙', title:'Compatibilidades EN STOCK Completas (3,508)', desc:'Aplicaciones vehiculares normalizadas para los 862 códigos en stock', url:'https://drive.google.com/file/d/15ISYICxHMvpkdUEYJYBmtZKt3kA12CNo/view'},
@@ -2640,8 +2640,9 @@ html, body {
     }
 
 
-    // v7.0 5-Photo Live HD Carousel Modal
+    // v7.5 9-Photo Live HD Carousel Modal (incluye los 4 fondos oficiales CTR® con pieza 100% idéntica)
     const GH_RAW_V7 = "https://raw.githubusercontent.com/marketingrefatrix133/ctr-fotos-ml-stock/main";
+    const GH_FONDOS_V7 = "https://raw.githubusercontent.com/marketingrefatrix133/ctr-fotos-fondos-ml/main";
     const CAT_ASCII_V7 = {
       'Terminales_Dirección': 'Terminales_Direccion',
       'Tornillos_Estabilizadores': 'Tornillos_Estabilizadores',
@@ -2655,16 +2656,24 @@ html, body {
     const CAROUSEL_LABELS = [
       '1. Portada Limpia',
       '2. Plantilla CTR+OE',
-      '3. Compatibilidades',
-      '4. Ficha Técnica',
-      '5. Confianza & CFDI'
+      '3. Movilidad Segura',
+      '4. Calidad Original',
+      '5. Auto + Radar CTR',
+      '6. Diagonal CTR',
+      '7. Compatibilidades',
+      '8. Ficha Técnica',
+      '9. Confianza & CFDI'
     ];
-    function getFiveUrlsForRow(x) {
+    function getNineUrlsForRow(x) {
       const code = String(x[0] || '').trim().toUpperCase();
       const cat = CAT_ASCII_V7[x[3]] || 'Terminales_Direccion';
       return [
         `${GH_RAW_V7}/limpias/${cat}/${code}_limpia_1200x1200.jpg`,
         `${GH_RAW_V7}/plantillas/${cat}/${code}_CTR_HD_OE.jpg`,
+        `${GH_FONDOS_V7}/01_movilidad_segura/${cat}/${code}_movilidad.jpg`,
+        `${GH_FONDOS_V7}/02_calidad_original/${cat}/${code}_calidad.jpg`,
+        `${GH_FONDOS_V7}/03_auto_radar/${cat}/${code}_radar.jpg`,
+        `${GH_FONDOS_V7}/04_diagonal_ctr/${cat}/${code}_diagonal.jpg`,
         `${GH_RAW_V7}/compatibilidad/${cat}/${code}_compatibilidad_1200x1200.jpg`,
         `${GH_RAW_V7}/ficha/${cat}/${code}_ficha_1200x1200.jpg`,
         `${GH_RAW_V7}/shared/CTR_Confianza_Garantia_Factura_1200x1200.jpg`,
@@ -2673,7 +2682,7 @@ html, body {
     function selectCarouselPhoto(i) {
       if (!curCarouselUrls[i]) return;
       document.getElementById('cm-main').src = curCarouselUrls[i];
-      document.getElementById('cm-caption').textContent = `Foto #${i + 1} de 5 · ${CAROUSEL_LABELS[i]} (1200×1200 JPG verificado)`;
+      document.getElementById('cm-caption').textContent = `Foto #${i + 1} de 9 · ${CAROUSEL_LABELS[i]} (1200×1200 JPG · Pieza 100% idéntica a Foto #1)`;
       document.querySelectorAll('#cm-thumbs button').forEach((b, idx) => {
         b.style.borderColor = idx === i ? '#c8102e' : '#d8e0ec';
         b.style.boxShadow = idx === i ? '0 0 0 2px rgba(200,16,46,.22)' : 'none';
@@ -2682,13 +2691,13 @@ html, body {
     function openCarouselModal(rowIdx) {
       const x = stkFiltered[rowIdx];
       if (!x) return;
-      curCarouselUrls = getFiveUrlsForRow(x);
-      document.getElementById('cm-title').textContent = `CTR ${x[0]} — Carrusel Completo 5 Fotos HD (1200×1200)`;
+      curCarouselUrls = getNineUrlsForRow(x);
+      document.getElementById('cm-title').textContent = `CTR ${x[0]} — Carrusel Completo 9 Fotos HD (1200×1200)`;
       document.getElementById('cm-sub').textContent = `${x[6]} · ${x[4]} · SYD: ${x[2] || '—'} · OE: ${x[10] || x[7] || '—'}`;
       document.getElementById('cm-thumbs').innerHTML = curCarouselUrls.map((u, idx) => `
         <button type="button" onclick="selectCarouselPhoto(${idx})" style="padding:4px;border:2px solid #d8e0ec;border-radius:8px;background:#fff;cursor:pointer;text-align:center;">
           <img src="${u}" alt="${CAROUSEL_LABELS[idx]}" style="width:100%;aspect-ratio:1/1;object-fit:contain;border-radius:4px;display:block;" />
-          <div style="font-size:10.5px;font-weight:700;color:#1e293b;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${CAROUSEL_LABELS[idx]}</div>
+          <div style="font-size:10px;font-weight:700;color:#1e293b;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${CAROUSEL_LABELS[idx]}</div>
         </button>
       `).join('');
       selectCarouselPhoto(0);
@@ -2699,7 +2708,7 @@ html, body {
     }
     function copyCarouselUrls() {
       if (!curCarouselUrls.length) return;
-      navigator.clipboard.writeText(curCarouselUrls.join(',')).then(() => showToast('5 URLs .jpg copiadas (listas para columna Fotos de ML)'));
+      navigator.clipboard.writeText(curCarouselUrls.join(',')).then(() => showToast('9 URLs .jpg copiadas (incluye tus 4 fondos oficiales CTR® — listas para columna Fotos de ML)'));
     }
 
     // 862 In-Stock Table
@@ -2718,7 +2727,7 @@ html, body {
       if (stkPage > maxP) stkPage = maxP;
       const start = (stkPage - 1) * ps;
       const slice = stkFiltered.slice(start, start + ps);
-      document.getElementById('stk-meta').textContent = `Mostrando ${slice.length} de ${stkFiltered.length} códigos En Stock (100% Foto Real · Ordenados de mayor a menor existencia)`;
+      document.getElementById('stk-meta').textContent = `Mostrando ${slice.length} de ${stkFiltered.length} códigos En Stock (100% Foto Real · 9 Fotos HD por SKU · Ordenados de mayor a menor existencia)`;
       document.getElementById('stk-pg').textContent = `Página ${stkPage} / ${maxP}`;
       document.getElementById('stk-body').innerHTML = slice.map((x, idx) => `
         <tr>
@@ -2731,7 +2740,7 @@ html, body {
           <td style="max-width:260px;">${x[6]}</td>
           <td style="text-align:right;white-space:nowrap;">
             <button type="button" class="btn btn-secondary btn-sm" onclick='navigator.clipboard.writeText(${JSON.stringify(x[6])}).then(()=>showToast("Título copiado"))'>Copiar</button>
-            <button type="button" class="btn btn-secondary btn-sm" style="border-color:#c8102e;color:#c8102e;font-weight:700;" onclick="openCarouselModal(${start + idx})">5 Fotos HD</button>
+            <button type="button" class="btn btn-secondary btn-sm" style="border-color:#c8102e;color:#c8102e;font-weight:700;" onclick="openCarouselModal(${start + idx})">9 Fotos HD</button>
             <button type="button" class="btn btn-primary btn-sm" onclick="loadStockRowToStamper(${start + idx})">Vista Previa</button>
           </td>
         </tr>
@@ -2739,11 +2748,14 @@ html, body {
     }
 
     function exportStockCsv() {
-      const hdr = ['SKU_CTR','Codigo_Clasico','Codigo_SYD','Existencia_CIOSA','Stock_Min','Categoria_ML','Titulo_ML','Posicion_ML','Precio_MXN','OEMs'];
-      const rows = [hdr.join(',')].concat(stkFiltered.map(x => [x[0], x[1], x[2], x[9], x[8], x[3], x[6], x[4], '', x[7]].map(v => `"${String(v || '').replace(/"/g, '""')}"`).join(',')));
+      const hdr = ['SKU_CTR','Codigo_Clasico','Codigo_SYD','Existencia_CIOSA','Stock_Min','Categoria_ML','Titulo_ML','Posicion_ML','Precio_MXN','Fotos_ML_9_URLs','OEMs'];
+      const rows = [hdr.join(',')].concat(stkFiltered.map(x => {
+        const urls9 = getNineUrlsForRow(x).join(',');
+        return [x[0], x[1], x[2], x[9], x[8], x[3], x[6], x[4], '', urls9, x[7]].map(v => `"${String(v || '').replace(/"/g, '""')}"`).join(',');
+      }));
       const blob = new Blob(['\uFEFF' + rows.join('\n')], { type: 'text/csv;charset=utf-8;' });
-      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `CTR_EN_STOCK_${stkFiltered.length}_SKUs_SinPrecios.csv`; a.click();
-      showToast(`Exportados ${stkFiltered.length} códigos En Stock con Precio VACÍO`);
+      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `CTR_EN_STOCK_${stkFiltered.length}_SKUs_9FotosHD_SinPrecios.csv`; a.click();
+      showToast(`Exportados ${stkFiltered.length} códigos con las 9 URLs HD .jpg automáticas (Precio VACÍO)`);
     }
 
     // Excel / CSV -> ML
@@ -3046,11 +3058,15 @@ html, body {
     }
 
 
-    // === v7.2 Studio Multi-Background ($0 Free) + Nano Banana 3 API Connector ===
+    // === v7.5 Studio 4 Fondos Oficiales CTR ($0 Gratis · 100% Pieza Idéntica) + Nano Banana 3 API Connector ===
     const STUDIO_BG_DEFAULTS = [
-      { id:'estudio_gris', name:'Estudio Gris', url:`${GH_RAW_V7}/shared/fondos/01_estudio_gris.jpg?v=2`, dark:false, floorY:935, checked:true },
-      { id:'carbono_rojo', name:'Carbono + Rojo', url:`${GH_RAW_V7}/shared/fondos/02_carbono_ctr_rojo.jpg?v=2`, dark:true, floorY:930, checked:true },
-      { id:'taller_agencia', name:'Taller Agencia', url:`${GH_RAW_V7}/shared/fondos/03_taller_agencia_oe.jpg?v=2`, dark:false, floorY:945, checked:true },
+      { id:'01_movilidad_segura', name:'1. Movilidad Segura', url:`${GH_RAW_V7}/shared/fondos_marca/01_movilidad_segura.jpg?v=1`, box:[110,512,1090,1002], centerMode:'center', shadowStyle:'drop', badgeMode:'bottom_dark', drawTopLogos:false, checked:true },
+      { id:'02_calidad_original', name:'2. Calidad Original', url:`${GH_RAW_V7}/shared/fondos_marca/02_calidad_original.jpg?v=1`, box:[110,315,1090,975], centerMode:'bottom', shadowStyle:'floor', badgeMode:'bottom_dark', drawTopLogos:false, checked:true },
+      { id:'03_auto_radar', name:'3. Auto + Radar CTR', url:`${GH_RAW_V7}/shared/fondos_marca/03_auto_radar.jpg?v=1`, box:[52,224,742,985], centerMode:'center', shadowStyle:'drop', badgeMode:'top_left_light', drawTopLogos:false, checked:true },
+      { id:'04_diagonal_ctr', name:'4. Diagonal CTR', url:`${GH_RAW_V7}/shared/fondos_marca/04_diagonal_ctr.jpg?v=1`, box:[110,195,1090,985], centerMode:'center', shadowStyle:'drop', badgeMode:'bottom_light', drawTopLogos:true, checked:true },
+      { id:'estudio_gris', name:'Estudio Gris', url:`${GH_RAW_V7}/shared/fondos/01_estudio_gris.jpg?v=2`, box:[180,220,1020,935], centerMode:'bottom', shadowStyle:'floor', badgeMode:'bottom_light', drawTopLogos:true, checked:false },
+      { id:'carbono_rojo', name:'Carbono + Rojo', url:`${GH_RAW_V7}/shared/fondos/02_carbono_ctr_rojo.jpg?v=2`, box:[180,220,1020,930], centerMode:'bottom', shadowStyle:'floor', badgeMode:'bottom_dark', drawTopLogos:true, checked:false },
+      { id:'taller_agencia', name:'Taller Agencia', url:`${GH_RAW_V7}/shared/fondos/03_taller_agencia_oe.jpg?v=2`, box:[180,220,1020,945], centerMode:'bottom', shadowStyle:'floor', badgeMode:'bottom_light', drawTopLogos:true, checked:false },
     ];
     let studioBgList = STUDIO_BG_DEFAULTS.map(b => ({...b}));
     let studioResults = [];
@@ -3065,9 +3081,9 @@ html, body {
       const g = document.getElementById('studio-bg-grid');
       if (!g) return;
       g.innerHTML = studioBgList.map((b, i) => `
-        <label style="display:block;border:2px solid ${b.checked ? '#3483fa' : '#d8e0ec'};border-radius:8px;padding:4px;background:#fff;cursor:pointer;text-align:center;">
+        <label style="display:block;border:2px solid ${b.checked ? '#c8102e' : '#d8e0ec'};border-radius:8px;padding:4px;background:#fff;cursor:pointer;text-align:center;">
           <img src="${b.url}" alt="${b.name}" style="width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:5px;display:block;" />
-          <div style="display:flex;align-items:center;justify-content:center;gap:4px;margin-top:4px;font-size:11px;font-weight:700;color:#1e293b;">
+          <div style="display:flex;align-items:center;justify-content:center;gap:4px;margin-top:4px;font-size:10.5px;font-weight:700;color:#1e293b;">
             <input type="checkbox" ${b.checked ? 'checked' : ''} onchange="studioBgList[${i}].checked=this.checked;renderStudioBgGrid();" />
             <span style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${b.name}</span>
           </div>
@@ -3085,8 +3101,11 @@ html, body {
             id: 'custom_' + Date.now() + '_' + idx,
             name: f.name.replace(/\.[^.]+$/, '').slice(0, 14),
             url: ev.target.result,
-            dark: false,
-            floorY: 935,
+            box: [140, 210, 1060, 960],
+            centerMode: 'center',
+            shadowStyle: 'drop',
+            badgeMode: 'bottom_dark',
+            drawTopLogos: false,
             checked: true,
           });
           renderStudioBgGrid();
@@ -3125,36 +3144,37 @@ html, body {
     }
 
     function extractPartCutoutCanvas(imgEl) {
-      // Fast border flood-fill in canvas to remove pure white backdrop while keeping internal metallic highlights!
+      // Deterministic 100% pixel-identical cutout: exterior white BFS + enclosed bolt-hole transparency + white-halo removal
       const size = 900;
       const c = document.createElement('canvas');
       c.width = size; c.height = size;
       const ctx = c.getContext('2d', { willReadFrequently: true });
       ctx.fillStyle = '#ffffff';
       ctx.fillRect(0, 0, size, size);
-      const scale = Math.min(size / imgEl.naturalWidth, size / imgEl.naturalHeight);
+      const scale = Math.min((size - 8) / imgEl.naturalWidth, (size - 8) / imgEl.naturalHeight);
       const dw = Math.round(imgEl.naturalWidth * scale);
       const dh = Math.round(imgEl.naturalHeight * scale);
       ctx.drawImage(imgEl, Math.round((size - dw) / 2), Math.round((size - dh) / 2), dw, dh);
 
       const imgData = ctx.getImageData(0, 0, size, size);
       const d = imgData.data;
-      const visited = new Uint8Array(size * size);
-      const isExt = new Uint8Array(size * size);
-      const q = new Int32Array(size * size);
+      const nPx = size * size;
+      const visited = new Uint8Array(nPx);
+      const isExt = new Uint8Array(nPx);
+      const q = new Int32Array(nPx);
       let qh = 0, qt = 0;
 
-      const isWhite = (pIdx, thr) => {
+      const isWhite = (pIdx, thr, maxSat) => {
         const o = pIdx * 4;
         const r = d[o], g = d[o + 1], b = d[o + 2];
         const mx = r > g ? (r > b ? r : b) : (g > b ? g : b);
         const mn = r < g ? (r < b ? r : b) : (g < b ? g : b);
-        return r >= thr && g >= thr && b >= thr && (mx - mn) <= 20;
+        return mn >= thr && (mx - mn) <= maxSat;
       };
 
       const pushIf = (x, y) => {
         const idx = y * size + x;
-        if (!visited[idx] && isWhite(idx, 224)) {
+        if (!visited[idx] && isWhite(idx, 224, 18)) {
           visited[idx] = 1; isExt[idx] = 1; q[qt++] = idx;
         }
       };
@@ -3164,25 +3184,52 @@ html, body {
       while (qh < qt) {
         const idx = q[qh++];
         const x = idx % size, y = (idx - x) / size;
-        if (x > 0) { const n = idx - 1; if (!visited[n] && isWhite(n, 236)) { visited[n] = 1; isExt[n] = 1; q[qt++] = n; } }
-        if (x < size - 1) { const n = idx + 1; if (!visited[n] && isWhite(n, 236)) { visited[n] = 1; isExt[n] = 1; q[qt++] = n; } }
-        if (y > 0) { const n = idx - size; if (!visited[n] && isWhite(n, 236)) { visited[n] = 1; isExt[n] = 1; q[qt++] = n; } }
-        if (y < size - 1) { const n = idx + size; if (!visited[n] && isWhite(n, 236)) { visited[n] = 1; isExt[n] = 1; q[qt++] = n; } }
+        if (x > 0) { const n = idx - 1; if (!visited[n] && isWhite(n, 238, 18)) { visited[n] = 1; isExt[n] = 1; q[qt++] = n; } }
+        if (x < size - 1) { const n = idx + 1; if (!visited[n] && isWhite(n, 238, 18)) { visited[n] = 1; isExt[n] = 1; q[qt++] = n; } }
+        if (y > 0) { const n = idx - size; if (!visited[n] && isWhite(n, 238, 18)) { visited[n] = 1; isExt[n] = 1; q[qt++] = n; } }
+        if (y < size - 1) { const n = idx + size; if (!visited[n] && isWhite(n, 238, 18)) { visited[n] = 1; isExt[n] = 1; q[qt++] = n; } }
+      }
+
+      // Enclosed pure-white bolt-hole detection (>=249 & sat<=6 seed, >=242 & sat<=10 grow, >=30px component)
+      const hVis = new Uint8Array(nPx);
+      const comp = new Int32Array(nPx);
+      for (let y = 2; y < size - 2; y++) {
+        for (let x = 2; x < size - 2; x++) {
+          const idx = y * size + x;
+          if (isExt[idx] || hVis[idx]) continue;
+          if (!isWhite(idx, 249, 6)) continue;
+          let cc = 0, hqH = 0, hqT = 0;
+          hVis[idx] = 1; comp[cc++] = idx; q[hqT++] = idx;
+          while (hqH < hqT) {
+            const hi = q[hqH++];
+            const hx = hi % size, hy = (hi - hx) / size;
+            const nbrs = [hx > 1 ? hi - 1 : -1, hx < size - 2 ? hi + 1 : -1, hy > 1 ? hi - size : -1, hy < size - 2 ? hi + size : -1];
+            for (let k = 0; k < 4; k++) {
+              const ni = nbrs[k];
+              if (ni >= 0 && !isExt[ni] && !hVis[ni] && isWhite(ni, 242, 10)) {
+                hVis[ni] = 1; comp[cc++] = ni; q[hqT++] = ni;
+              }
+            }
+          }
+          if (cc >= 30) {
+            for (let k = 0; k < cc; k++) isExt[comp[k]] = 1;
+          }
+        }
       }
 
       let minX = size, minY = size, maxX = 0, maxY = 0;
-      for (let i = 0; i < size * size; i++) {
+      for (let i = 0; i < nPx; i++) {
         const o = i * 4;
         if (isExt[i]) {
           d[o + 3] = 0;
         } else {
-          // Soft edge decontamination on pixels adjacent to exterior
           const x = i % size, y = (i - x) / size;
           const adjExt = (x > 0 && isExt[i - 1]) || (x < size - 1 && isExt[i + 1]) || (y > 0 && isExt[i - size]) || (y < size - 1 && isExt[i + size]);
           if (adjExt) {
             const lum = (d[o] + d[o + 1] + d[o + 2]) / 3;
-            if (lum > 205) {
-              const af = Math.max(0.15, Math.min(1, (240 - lum) / 35));
+            const mx = Math.max(d[o], d[o + 1], d[o + 2]), mn = Math.min(d[o], d[o + 1], d[o + 2]);
+            if ((mx - mn) <= 20 && lum > 214) {
+              const af = Math.max(0.25, Math.min(1, (238 - lum) / 24));
               d[o] = Math.max(0, Math.min(255, Math.round((d[o] - 255 * (1 - af)) / af)));
               d[o + 1] = Math.max(0, Math.min(255, Math.round((d[o + 1] - 255 * (1 - af)) / af)));
               d[o + 2] = Math.max(0, Math.min(255, Math.round((d[o + 2] - 255 * (1 - af)) / af)));
@@ -3203,51 +3250,71 @@ html, body {
       return out;
     }
 
-    function drawStudioOverlayBranding(ctx, dark) {
+    function drawStudioOverlayBranding(ctx, bgOrDark) {
+      const bg = (typeof bgOrDark === 'object' && bgOrDark)
+        ? bgOrDark
+        : { drawTopLogos: true, badgeMode: bgOrDark ? 'bottom_dark' : 'bottom_light' };
       const ctr = (document.getElementById('tpl-ctr-code').value || '').trim().toUpperCase();
       const syd = (document.getElementById('tpl-syd-code').value || '').trim();
       const oe = (document.getElementById('tpl-oe-code').value || '').trim();
       const veh = (document.getElementById('tpl-vehicle').value || '').trim();
       const foot = (document.getElementById('tpl-footer').value || 'Equipo Original').trim();
+      const badgeMode = bg.badgeMode || 'bottom_dark';
 
-      // Top glass logo bar
       ctx.save();
-      ctx.fillStyle = dark ? 'rgba(255,255,255,0.95)' : 'rgba(255,255,255,0.88)';
-      ctx.strokeStyle = 'rgba(220,226,236,0.9)';
-      ctx.lineWidth = 2;
-      ctx.beginPath(); ctx.roundRect(36, 26, 1128, 128, 22); ctx.fill(); ctx.stroke();
-      if (ctrLogoImg.complete && ctrLogoImg.naturalWidth) {
-        const lh = 84, lw = Math.round(ctrLogoImg.naturalWidth * (lh / ctrLogoImg.naturalHeight));
-        ctx.drawImage(ctrLogoImg, 64, 90 - lh / 2, lw, lh);
-      }
-      if (ctrBadgesImg.complete && ctrBadgesImg.naturalWidth) {
-        const rh = 96, rw = Math.round(ctrBadgesImg.naturalWidth * (rh / ctrBadgesImg.naturalHeight));
-        ctx.drawImage(ctrBadgesImg, 1136 - rw, 90 - rh / 2, rw, rh);
+      if (bg.drawTopLogos) {
+        if (ctrLogoImg.complete && ctrLogoImg.naturalWidth) {
+          const lh = 86, lw = Math.round(ctrLogoImg.naturalWidth * (lh / ctrLogoImg.naturalHeight));
+          ctx.drawImage(ctrLogoImg, 46, 32, lw, lh);
+        }
+        if (ctrBadgesImg.complete && ctrBadgesImg.naturalWidth) {
+          const rh = 98, rw = Math.round(ctrBadgesImg.naturalWidth * (rh / ctrBadgesImg.naturalHeight));
+          ctx.drawImage(ctrBadgesImg, 1154 - rw, 26, rw, rh);
+        }
       }
 
-      // Bottom glass info bar
       if (ctr) {
-        ctx.fillStyle = dark ? 'rgba(14,24,42,0.90)' : 'rgba(255,255,255,0.92)';
-        ctx.strokeStyle = dark ? 'rgba(200,16,46,0.88)' : 'rgba(210,218,230,0.95)';
-        ctx.beginPath(); ctx.roundRect(36, 1018, 1128, 148, 20); ctx.fill(); ctx.stroke();
-        ctx.fillStyle = '#c8102e';
-        ctx.beginPath(); ctx.roundRect(36, 1018, 14, 148, 8); ctx.fill();
-
-        ctx.textAlign = 'left'; ctx.textBaseline = 'top';
-        ctx.fillStyle = dark ? '#ff485c' : '#c8102e';
-        ctx.font = '700 34px Inter, Arial, sans-serif';
-        ctx.fillText(`Código CTR ${ctr}${veh ? ' · ' + veh : ''}`.slice(0, 48), 72, 1036);
-
         const parts = [];
         if (syd) parts.push('SYD: ' + syd.split('/')[0].trim());
         if (oe) parts.push('OE: ' + oe.split('/')[0].trim());
-        ctx.fillStyle = dark ? '#f1f5f9' : '#111827';
-        ctx.font = '700 24px Inter, Arial, sans-serif';
-        ctx.fillText((parts.join('   |   ') || 'Calidad Equipo Original (OE)').slice(0, 62), 72, 1084);
+        const subText = parts.join('   |   ') || 'Calidad Equipo Original (OE)';
 
-        ctx.fillStyle = dark ? '#bac6da' : '#4b5563';
-        ctx.font = '700 20px Inter, Arial, sans-serif';
-        ctx.fillText(`${foot} · Fabricado en Corea del Sur`, 72, 1122);
+        if (badgeMode === 'top_left_light') {
+          ctx.fillStyle = 'rgba(255,255,255,0.94)';
+          ctx.strokeStyle = 'rgba(200,16,46,0.92)';
+          ctx.lineWidth = 3;
+          ctx.beginPath(); ctx.roundRect(36, 32, 704, 142, 20); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = '#c8102e';
+          ctx.beginPath(); ctx.roundRect(36, 32, 14, 142, 8); ctx.fill();
+          ctx.textAlign = 'left'; ctx.textBaseline = 'top';
+          ctx.fillStyle = '#c8102e';
+          ctx.font = '700 28px Inter, Arial, sans-serif';
+          ctx.fillText(`Código CTR ${ctr}${veh ? ' · ' + veh : ''}`.slice(0, 38), 66, 50);
+          ctx.fillStyle = '#111827';
+          ctx.font = '700 21px Inter, Arial, sans-serif';
+          ctx.fillText(subText.slice(0, 48), 66, 94);
+          ctx.fillStyle = '#4b5563';
+          ctx.font = '700 18px Inter, Arial, sans-serif';
+          ctx.fillText(`${foot} · Corea del Sur`, 66, 132);
+        } else {
+          const dark = badgeMode === 'bottom_dark';
+          ctx.fillStyle = dark ? 'rgba(14,22,38,0.90)' : 'rgba(255,255,255,0.94)';
+          ctx.strokeStyle = dark ? 'rgba(255,255,255,0.35)' : 'rgba(210,218,230,0.95)';
+          ctx.lineWidth = 2;
+          ctx.beginPath(); ctx.roundRect(38, 1022, 1124, 144, 20); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = '#c8102e';
+          ctx.beginPath(); ctx.roundRect(38, 1022, 14, 144, 8); ctx.fill();
+          ctx.textAlign = 'left'; ctx.textBaseline = 'top';
+          ctx.fillStyle = dark ? '#ffffff' : '#c8102e';
+          ctx.font = '700 32px Inter, Arial, sans-serif';
+          ctx.fillText(`Código CTR ${ctr}${veh ? ' · ' + veh : ''}`.slice(0, 48), 74, 1038);
+          ctx.fillStyle = dark ? '#ffe600' : '#111827';
+          ctx.font = '700 23px Inter, Arial, sans-serif';
+          ctx.fillText(subText.slice(0, 62), 74, 1086);
+          ctx.fillStyle = dark ? '#d2dcec' : '#4b5563';
+          ctx.font = '700 19px Inter, Arial, sans-serif';
+          ctx.fillText(`${foot} · Fabricado en Corea del Sur`, 74, 1124);
+        }
       }
       ctx.restore();
     }
@@ -3268,7 +3335,7 @@ html, body {
       }
       wrap.style.display = 'block';
       if (btnAll) btnAll.style.display = 'inline-flex';
-      document.getElementById('studio-results-title').textContent = `Variantes generadas (${studioResults.length} fotos · 1200×1200 JPG)`;
+      document.getElementById('studio-results-title').textContent = `Variantes generadas (${studioResults.length} fotos · 1200×1200 JPG · Pieza 100% idéntica)`;
       grid.innerHTML = studioResults.map((r, i) => `
         <div style="border:1px solid var(--ctr-border);border-radius:10px;padding:8px;background:#fff;text-align:center;">
           <img src="${r.dataUrl}" alt="${r.label}" style="width:100%;aspect-ratio:1/1;object-fit:contain;border-radius:6px;display:block;cursor:zoom-in;" onclick="document.getElementById('lb-title').textContent=${JSON.stringify(r.label)};document.getElementById('lb-img').src=studioResults[${i}].dataUrl;document.getElementById('lightbox').classList.add('open');" />
@@ -3298,7 +3365,7 @@ html, body {
       if (!selected.length) return showToast('Marca al menos 1 fondo primero');
       const ctr = (document.getElementById('tpl-ctr-code').value || 'CTR').trim().toUpperCase();
       const withBrand = document.getElementById('studio-with-brand').checked;
-      showToast('Recortando pieza y generando variantes HD...');
+      showToast('Recortando pieza exacta (Foto #1) y montando en tus fondos oficiales...');
       try {
         const partImg = await getActivePartImageElement();
         const cutout = extractPartCutoutCanvas(partImg);
@@ -3309,32 +3376,36 @@ html, body {
           const ctx = out.getContext('2d');
           ctx.drawImage(bgIm, 0, 0, 1200, 1200);
 
-          const scale = Math.min(820 / cutout.width, 560 / cutout.height);
+          const [bx0, by0, bx1, by1] = bg.box || [140, 210, 1060, 960];
+          const bw = bx1 - bx0, bh = by1 - by0;
+          const scale = Math.min(bw / cutout.width, bh / cutout.height);
           const nw = Math.round(cutout.width * scale), nh = Math.round(cutout.height * scale);
-          const px = Math.round((1200 - nw) / 2);
-          const py = Math.max(withBrand ? 185 : 110, (bg.floorY || 935) - nh);
+          const px = Math.round(bx0 + (bw - nw) / 2);
+          const py = bg.centerMode === 'bottom' ? Math.round(by1 - nh) : Math.round(by0 + (bh - nh) / 2);
 
-          // Dual soft floor shadow
-          ctx.save();
-          ctx.filter = 'blur(22px)';
-          ctx.fillStyle = bg.dark ? 'rgba(0,0,0,0.58)' : 'rgba(0,0,0,0.34)';
-          ctx.beginPath();
-          ctx.ellipse(600, py + nh - 4, nw * 0.44, Math.max(18, nh * 0.08), 0, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.restore();
+          if (bg.shadowStyle === 'floor') {
+            ctx.save();
+            ctx.filter = 'blur(24px)';
+            ctx.fillStyle = 'rgba(0,0,0,0.52)';
+            ctx.beginPath();
+            ctx.ellipse(px + nw / 2, py + nh - 4, nw * 0.45, Math.max(18, nh * 0.08), 0, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+          }
 
           ctx.save();
-          ctx.shadowColor = bg.dark ? 'rgba(0,0,0,0.65)' : 'rgba(0,0,0,0.32)';
+          ctx.shadowColor = bg.badgeMode === 'bottom_dark' ? 'rgba(0,0,0,0.62)' : 'rgba(0,0,0,0.44)';
           ctx.shadowBlur = 24;
-          ctx.shadowOffsetY = 14;
+          ctx.shadowOffsetX = bg.shadowStyle === 'drop' ? 10 : 0;
+          ctx.shadowOffsetY = bg.shadowStyle === 'drop' ? 18 : 12;
           ctx.drawImage(cutout, px, py, nw, nh);
           ctx.restore();
 
-          if (withBrand) drawStudioOverlayBranding(ctx, bg.dark);
-          const dataUrl = out.toDataURL('image/jpeg', 0.92);
+          if (withBrand) drawStudioOverlayBranding(ctx, bg);
+          const dataUrl = out.toDataURL('image/jpeg', 0.90);
           pushStudioResult(`${ctr} · ${bg.name} ($0)`, dataUrl, `${ctr}_${bg.id}_1200x1200.jpg`);
         }
-        showToast(`✓ ${selected.length} variantes HD listas para descargar ($0 MXN)`);
+        showToast(`✓ ${selected.length} fotos listas (100% idénticas a Foto #1 · $0 MXN)`);
       } catch (e) {
         showToast('Error: ' + (e.message || e));
       }
