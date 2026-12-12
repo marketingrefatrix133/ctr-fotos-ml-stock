@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CTR Studio v7.2 — CIOSA · SYD · Plantilla CTR</title>
+  <title>CTR Studio v7.3 — CIOSA · SYD · Plantilla CTR</title>
   <style>
 /* CTR® Studio — Precision Industrial-Automotive Design System */
 :root {
@@ -1710,7 +1710,7 @@ html, body {
         <img id="hdr-logo-left" alt="CTR Suspensión y Dirección" style="height:38px;width:auto;display:block;object-fit:contain;" />
         <img id="hdr-badges-right" alt="OE Est. 1952 y Origen de Corea del Sur" style="height:38px;width:auto;display:block;object-fit:contain;" />
         <div class="brand-meta" style="border-left:1.5px solid rgba(0,51,90,0.18);padding-left:10px;">
-          <span class="brand-title" style="white-space:nowrap;">CTR Studio v7.2</span>
+          <span class="brand-title" style="white-space:nowrap;">CTR Studio v7.3</span>
           <span class="brand-sub" style="white-space:nowrap;">CIOSA · SYD · Plantilla CTR</span>
         </div>
       </div>
@@ -2031,10 +2031,14 @@ html, body {
 
             <textarea id="nb-prompt" class="input" rows="2" style="width:100%;font-size:11.5px;margin-bottom:8px;resize:vertical;">Coloca esta autoparte CTR exactamente sin alterar su forma, roscas, tuerca ni acabado metálico sobre un estudio fotográfico automotriz gris plata minimalista con iluminación suave de agencia y sombra realista en la superficie. Sin texto ni marcas de agua.</textarea>
 
+            <label style="display:flex;align-items:center;gap:6px;font-size:11.5px;color:var(--ink);margin-bottom:8px;cursor:pointer;">
+              <input type="checkbox" id="nb-send-logos" />
+              Enviar los 3 logos CTR como referencia a Nano Banana (si tu prompt pide incluirlos)
+            </label>
             <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
               <button type="button" class="btn btn-primary btn-sm" id="btn-run-nb" style="background:#00335a;" onclick="generateWithNanoBanana()">✨ Generar Foto con Nano Banana</button>
-              <span id="nb-status" style="font-size:11.5px;color:var(--ink-secondary);"></span>
             </div>
+            <div id="nb-status" style="font-size:11.5px;color:var(--ink-secondary);margin-top:8px;word-break:break-word;overflow-wrap:anywhere;"></div>
           </div>
         </div>
 
@@ -3400,35 +3404,54 @@ html, body {
         tctx.drawImage(partImg, Math.round((1024 - dw) / 2), Math.round((1024 - dh) / 2), dw, dh);
         const b64 = tmp.toDataURL('image/jpeg', 0.90).split(',')[1];
 
-        const isVertexKey = key.startsWith('AQ.');
-        const endpoint = isVertexKey
-          ? `https://aiplatform.googleapis.com/v1/publishers/google/models/${encodeURIComponent(model)}:generateContent`
-          : `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;
+        // Always try Google AI Studio first (Google now issues AQ.* keys for AI Studio too!);
+        // only fall back to Vertex AI Express if Studio specifically rejects key surface with 401/403.
+        const studioEndpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;
+        const vertexEndpoint = `https://aiplatform.googleapis.com/v1/publishers/google/models/${encodeURIComponent(model)}:generateContent`;
+
+        const sendLogosRef = document.getElementById('nb-send-logos')?.checked;
+        const reqParts = [{ inlineData: { mimeType: 'image/jpeg', data: b64 } }];
+        if (sendLogosRef) {
+          const l1 = String(CTR_LOGO_URI || '').split(',')[1];
+          const l2 = String(CTR_BADGES_URI || '').split(',')[1];
+          if (l1) reqParts.push({ inlineData: { mimeType: 'image/png', data: l1 } });
+          if (l2) reqParts.push({ inlineData: { mimeType: 'image/png', data: l2 } });
+        }
+        reqParts.push({ text: 'Generate a 1:1 square commercial product photograph. ' + prompt });
 
         const payload = {
-          contents: [{
-            role: 'user',
-            parts: [
-              { inlineData: { mimeType: 'image/jpeg', data: b64 } },
-              { text: 'Generate a 1:1 square commercial product photograph. ' + prompt }
-            ]
-          }],
+          contents: [{ role: 'user', parts: reqParts }],
           generationConfig: {
             responseModalities: ['TEXT', 'IMAGE'],
             imageConfig: { aspectRatio: '1:1' }
           }
         };
 
-        const resp = await fetch(endpoint, {
+        let resp = await fetch(studioEndpoint, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
           body: JSON.stringify(payload)
         });
-        const data = await resp.json();
+        let data = await resp.json().catch(() => ({}));
+
+        // Only try Vertex Express if key starts with AQ. AND AI Studio rejected auth (401/403)
+        if (!resp.ok && (resp.status === 401 || resp.status === 403) && key.startsWith('AQ.')) {
+          const vResp = await fetch(vertexEndpoint, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
+            body: JSON.stringify(payload)
+          });
+          const vData = await vResp.json().catch(() => ({}));
+          if (vResp.ok) {
+            resp = vResp;
+            data = vData;
+          }
+        }
+
         if (!resp.ok) {
           const msg = data?.error?.message || `HTTP ${resp.status}`;
           if (resp.status === 429) {
-            throw new Error('Tu proyecto sigue en Nivel gratuito (cuota 0 para Nano Banana). Activa Facturación en Google AI Studio o usa el modo Gratis ($0) de la izquierda.');
+            throw new Error('Tu proyecto sigue en Nivel gratuito o sin cuota para Nano Banana (' + msg + '). Activa Facturación en Google AI Studio o usa el modo Gratis ($0) de la izquierda.');
           }
           if (resp.status === 401 || resp.status === 403) {
             throw new Error('Clave API inválida o sin permisos (' + msg + ').');
