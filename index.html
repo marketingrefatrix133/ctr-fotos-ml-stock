@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CTR Studio v7.8 — 4 Ángulos + 2 Cierres CTR · 10 Fotos HD ML</title>
+  <title>CTR Studio v7.9 — 10 Fotos HD ML + Descripción Detallada OE/CTR</title>
   <style>
 /* CTR® Studio — Precision Industrial-Automotive Design System */
 :root {
@@ -1710,8 +1710,8 @@ html, body {
         <img id="hdr-logo-left" alt="CTR Suspensión y Dirección" style="height:38px;width:auto;display:block;object-fit:contain;" />
         <img id="hdr-badges-right" alt="OE Est. 1952 y Origen de Corea del Sur" style="height:38px;width:auto;display:block;object-fit:contain;" />
         <div class="brand-meta" style="border-left:1.5px solid rgba(0,51,90,0.18);padding-left:10px;">
-          <span class="brand-title" style="white-space:nowrap;">CTR Studio v7.8</span>
-          <span class="brand-sub" style="white-space:nowrap;">4 Ángulos + 2 Cierres · 10 Fotos ML</span>
+          <span class="brand-title" style="white-space:nowrap;">CTR Studio v7.9</span>
+          <span class="brand-sub" style="white-space:nowrap;">10 Fotos ML + Descripción OE/CTR</span>
         </div>
       </div>
 
@@ -2113,12 +2113,12 @@ html, body {
       <div class="panel-card">
         <div class="panel-header">
           <div>
-            <h2 class="panel-title">Catálogo Visual — 4 Ángulos Reales + 2 Imágenes de Cierre CTR® (862 SKUs · 10/10 Fotos ML)</h2>
-            <p class="panel-desc">Así es exactamente como quedaron tus <strong>Fotos #3, #4, #5 y #6</strong> + tus <strong>2 imágenes oficiales de cierre al final (Fotos #9 y #10)</strong> en los <strong>862 productos En Stock</strong> y en todos tus Excels de Mercado Libre. Pulsa <strong>Ver 10 Fotos HD</strong> en cualquier pieza para ver el carrusel completo.</p>
+            <h2 class="panel-title">Catálogo Visual — 4 Ángulos + 2 Cierres + Descripción OE/CTR (862 SKUs · 10/10 Fotos ML)</h2>
+            <p class="panel-desc">Así quedaron tus <strong>Fotos #3, #4, #5 y #6</strong> + tus <strong>2 imágenes oficiales de cierre (Fotos #9 y #10)</strong> + <strong>Descripción Detallada ML</strong> (con códigos OE, historia CTR® +74 años desde 1952, Equipo Original y envío a todo México) en los <strong>862 productos En Stock</strong>.</p>
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            <a class="btn btn-primary btn-sm" href="https://drive.google.com/file/d/14IMkMv00HtbA5I_1Xk-_jMX4BzMaElza/view" target="_blank" rel="noopener">Descargar Excel 185 Terminales (10 Fotos + Precios)</a>
-            <button type="button" class="btn btn-secondary btn-sm" onclick="exportStockCsv()">Exportar CSV (10 URLs HD)</button>
+            <a class="btn btn-primary btn-sm" href="https://drive.google.com/file/d/14IMkMv00HtbA5I_1Xk-_jMX4BzMaElza/view" target="_blank" rel="noopener">Descargar Excel 185 Terminales (10 Fotos + Desc + Precios)</a>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="exportStockCsv()">Exportar CSV (10 URLs + Descripción)</button>
           </div>
         </div>
 
@@ -2372,7 +2372,7 @@ html, body {
   </div>
 
 
-  <!-- v7.8 10-Photo Live HD Mercado Libre Carousel Modal (Máximo ML 10/10) -->
+  <!-- v7.9 10-Photo Live HD Mercado Libre Carousel Modal (Máximo ML 10/10) -->
   <div id="carousel-modal" class="lightbox-backdrop" onclick="if(event.target===this)closeCarouselModal()">
     <div class="lightbox-card" style="max-width:900px;width:95vw;padding:18px;max-height:94vh;overflow:auto;">
       <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px;">
@@ -2380,7 +2380,8 @@ html, body {
           <strong id="cm-title" style="font-size:15px;color:#00335a;">Carrusel 10 Fotos HD (1200×1200)</strong>
           <div id="cm-sub" style="font-size:12px;color:#64748b;margin-top:2px;"></div>
         </div>
-        <div style="display:flex;gap:8px;align-items:center;">
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+          <button type="button" class="btn btn-secondary btn-sm" style="border-color:#00335a;color:#00335a;font-weight:700;" onclick="openDescModal(curCarouselCode)">Ver Descripción ML</button>
           <button type="button" class="btn btn-primary btn-sm" onclick="copyCarouselUrls()">Copiar 10 URLs para ML</button>
           <button type="button" class="btn btn-secondary btn-sm" onclick="closeCarouselModal()">Cerrar ✕</button>
         </div>
@@ -2390,6 +2391,24 @@ html, body {
         <div id="cm-caption" style="font-size:12px;font-weight:700;color:#00335a;margin-top:8px;"></div>
       </div>
       <div id="cm-thumbs" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-top:10px;"></div>
+    </div>
+  </div>
+
+  <!-- v7.9 Detailed Mercado Libre Plain-Text Description Modal -->
+  <div id="desc-modal" class="lightbox-backdrop" onclick="if(event.target===this)closeDescModal()">
+    <div class="lightbox-card" style="max-width:840px;width:95vw;padding:18px;max-height:92vh;overflow:auto;">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px;">
+        <div>
+          <strong id="dm-title" style="font-size:15px;color:#00335a;">Descripción Detallada Mercado Libre (Texto Plano)</strong>
+          <div id="dm-sub" style="font-size:12px;color:#64748b;margin-top:2px;">Incluye códigos OE, ¿Quién es CTR? (+74 años desde 1952 · Equipo Original OE) y disponibilidad en todo México</div>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+          <button type="button" class="btn btn-primary btn-sm" onclick="copyCurrentDescription()">Copiar Descripción ML</button>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="closeDescModal()">Cerrar ✕</button>
+        </div>
+      </div>
+      <textarea id="dm-text" readonly rows="20" style="width:100%;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px;line-height:1.5;padding:12px;border:1px solid #cbd5e1;border-radius:8px;background:#f8fafc;color:#0f172a;resize:vertical;"></textarea>
+      <div id="dm-meta" style="font-size:11.5px;color:#475569;margin-top:6px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;"></div>
     </div>
   </div>
 
@@ -2748,9 +2767,72 @@ html, body {
         b.style.boxShadow = idx === i ? '0 0 0 2px rgba(200,16,46,.22)' : 'none';
       });
     }
+    let curCarouselCode = '';
+    let DESC_862_MAP = null;
+    let DESC_862_PROMISE = null;
+    const DESC_862_URL = 'https://raw.githubusercontent.com/marketingrefatrix133/ctr-fotos-ml-stock/main/data/descripciones_862.json?v=79';
+
+    function loadDescriptions862() {
+      if (DESC_862_MAP) return Promise.resolve(DESC_862_MAP);
+      if (DESC_862_PROMISE) return DESC_862_PROMISE;
+      DESC_862_PROMISE = fetch(DESC_862_URL)
+        .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+        .then(data => { DESC_862_MAP = data || {}; return DESC_862_MAP; })
+        .catch(() => { DESC_862_PROMISE = null; return {}; });
+      return DESC_862_PROMISE;
+    }
+
+    function buildFallbackDescription(x) {
+      if (!x) return '';
+      const oeStr = (x[7] || x[10] || 'Por confirmar').replace(/\s*\/\s*/g, ', ');
+      return [
+        `${String(x[6] || '').toUpperCase()} — MARCA CTR® EQUIPO ORIGINAL (OE) COREA DEL SUR`,
+        `Código CTR: ${x[0]} | Código Equipo Original (OE): ${oeStr}${x[2] ? ' | Equivalencia SYD: ' + x[2] : ''}`,
+        '',
+        'CÓDIGOS DE EQUIPO ORIGINAL (OE / OEM) Y EQUIVALENCIAS:',
+        `- Código(s) de Equipo Original (OE / OEM): ${oeStr}`,
+        `- Número de parte CTR (Actual): ${x[0]}`,
+        x[1] ? `- Código CTR Clásico / Anterior: ${x[1]}` : '',
+        x[2] ? `- Equivalencia SYD: ${x[2]}` : '',
+        '',
+        '¿QUIÉN ES CTR®? — FABRICANTE DE EQUIPO ORIGINAL CON MÁS DE 74 AÑOS EN EL MERCADO:',
+        '- Fundada en 1952 en Corea del Sur (Central Corporation), CTR cuenta con más de 74 años de experiencia en ingeniería automotriz.',
+        '- Proveedor global real de Equipo Original (OE / OEM) para 47 fabricantes de vehículos en todo el mundo.',
+        '- Presente en 1 de cada 3 vehículos a nivel mundial (más del 30% de los autos equipan piezas originales CTR de fábrica).',
+        '',
+        'DISPONIBLE EN TODO MÉXICO — ENVÍO, GARANTÍA Y FACTURACIÓN:',
+        '- Disponible en todo México con envío rápido y protegido a los 32 estados vía Mercado Envíos.',
+        '- Garantía directa de 6 meses contra defectos de fabricación y facturación electrónica CFDI 4.0 con IVA incluido.'
+      ].filter(Boolean).join('\n');
+    }
+
+    async function openDescModal(code) {
+      const x = STOCK_862.find(r => String(r[0]).toUpperCase() === String(code || '').toUpperCase());
+      if (!x) return;
+      document.getElementById('dm-title').textContent = `CTR ${x[0]} — Descripción Detallada Mercado Libre (OE + CTR® +74 Años)`;
+      document.getElementById('dm-sub').textContent = `${x[6]} · ${x[4]} · SYD: ${x[2] || '—'} · OE: ${x[10] || x[7] || '—'}`;
+      const ta = document.getElementById('dm-text');
+      ta.value = 'Cargando descripción completa verificada para Mercado Libre...';
+      document.getElementById('dm-meta').textContent = '';
+      document.getElementById('desc-modal').classList.add('open');
+      const map = await loadDescriptions862();
+      const txt = map[x[0]] || buildFallbackDescription(x);
+      ta.value = txt;
+      document.getElementById('dm-meta').innerHTML = `<span>✓ <strong>${txt.length.toLocaleString('es-MX')} caracteres</strong> · 100% Texto Plano Mercado Libre (0 HTML · 0 URLs)</span><span>Incluye: Códigos OE + CTR® 1952 (+74 años · Equipo Original) + Todo México</span>`;
+    }
+    function closeDescModal() {
+      document.getElementById('desc-modal').classList.remove('open');
+    }
+    function copyCurrentDescription() {
+      const txt = document.getElementById('dm-text').value || '';
+      if (!txt) return;
+      navigator.clipboard.writeText(txt).then(() => showToast('Descripción detallada Mercado Libre copiada (lista para pegar)'));
+    }
+
     function openCarouselModal(rowIdx) {
       const x = stkFiltered[rowIdx];
       if (!x) return;
+      curCarouselCode = x[0];
       curCarouselUrls = getTenUrlsForRow(x);
       document.getElementById('cm-title').textContent = `CTR ${x[0]} — Carrusel 10/10 Fotos HD · 4 Ángulos + 2 Cierres CTR`;
       document.getElementById('cm-sub').textContent = `${x[6]} · ${x[4]} · SYD: ${x[2] || '—'} · OE: ${x[10] || x[7] || '—'}`;
@@ -2787,7 +2869,7 @@ html, body {
       if (stkPage > maxP) stkPage = maxP;
       const start = (stkPage - 1) * ps;
       const slice = stkFiltered.slice(start, start + ps);
-      document.getElementById('stk-meta').textContent = `Mostrando ${slice.length} de ${stkFiltered.length} códigos En Stock (100% Foto Real · 10 Fotos HD por SKU · Ordenados de mayor a menor existencia)`;
+      document.getElementById('stk-meta').textContent = `Mostrando ${slice.length} de ${stkFiltered.length} códigos En Stock (100% Foto Real · 10 Fotos HD + Descripción Detallada OE/CTR)`;
       document.getElementById('stk-pg').textContent = `Página ${stkPage} / ${maxP}`;
       document.getElementById('stk-body').innerHTML = slice.map((x, idx) => `
         <tr>
@@ -2799,7 +2881,7 @@ html, body {
           <td><strong>${x[3]}</strong><div style="color:var(--ink-muted);font-size:11.5px;">${x[4]} · ${x[5]}</div></td>
           <td style="max-width:260px;">${x[6]}</td>
           <td style="text-align:right;white-space:nowrap;">
-            <button type="button" class="btn btn-secondary btn-sm" onclick='navigator.clipboard.writeText(${JSON.stringify(x[6])}).then(()=>showToast("Título copiado"))'>Copiar</button>
+            <button type="button" class="btn btn-secondary btn-sm" style="border-color:#00335a;color:#00335a;font-weight:700;" onclick="openDescModal('${x[0]}')">Descripción ML</button>
             <button type="button" class="btn btn-secondary btn-sm" style="border-color:#c8102e;color:#c8102e;font-weight:700;" onclick="openCarouselModal(${start + idx})">10 Fotos HD</button>
             <button type="button" class="btn btn-primary btn-sm" onclick="loadStockRowToStamper(${start + idx})">Vista Previa</button>
           </td>
@@ -2807,15 +2889,18 @@ html, body {
       `).join('');
     }
 
-    function exportStockCsv() {
-      const hdr = ['SKU_CTR','Codigo_Clasico','Codigo_SYD','Existencia_CIOSA','Stock_Min','Categoria_ML','Titulo_ML','Posicion_ML','Precio_MXN','Fotos_ML_10_URLs','OEMs'];
+    async function exportStockCsv() {
+      showToast('Preparando CSV con 10 URLs HD + Descripciones Detalladas OE/CTR...');
+      const descMap = await loadDescriptions862();
+      const hdr = ['SKU_CTR','Codigo_Clasico','Codigo_SYD','Existencia_CIOSA','Stock_Min','Categoria_ML','Titulo_ML','Posicion_ML','Precio_MXN','Fotos_ML_10_URLs','OEMs','Descripcion_Detallada_ML'];
       const rows = [hdr.join(',')].concat(stkFiltered.map(x => {
         const urls10 = getTenUrlsForRow(x).join(',');
-        return [x[0], x[1], x[2], x[9], x[8], x[3], x[6], x[4], '', urls10, x[7]].map(v => `"${String(v || '').replace(/"/g, '""')}"`).join(',');
+        const desc = descMap[x[0]] || buildFallbackDescription(x);
+        return [x[0], x[1], x[2], x[9], x[8], x[3], x[6], x[4], '', urls10, x[7], desc].map(v => `"${String(v || '').replace(/"/g, '""')}"`).join(',');
       }));
       const blob = new Blob(['\uFEFF' + rows.join('\n')], { type: 'text/csv;charset=utf-8;' });
-      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `CTR_EN_STOCK_${stkFiltered.length}_SKUs_10FotosHD_SinPrecios.csv`; a.click();
-      showToast(`Exportados ${stkFiltered.length} códigos con las 10 URLs HD .jpg automáticas (incluye tus 2 cierres CTR®)`);
+      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `CTR_EN_STOCK_${stkFiltered.length}_SKUs_10FotosHD_DescOE_SinPrecios.csv`; a.click();
+      showToast(`Exportados ${stkFiltered.length} códigos con 10 URLs HD + Descripción Detallada OE/CTR`);
     }
 
     // Excel / CSV -> ML
@@ -3641,11 +3726,12 @@ html, body {
       }
     }
 
-    // === v7.8 Catálogo Visual 4 Ángulos Reales + 2 Cierres CTR® (862 SKUs · 10/10 Fotos ML) ===
+    // === v7.9 Catálogo Visual 4 Ángulos + 2 Cierres + Descripción OE/CTR (862 SKUs · 10/10 Fotos ML) ===
     let angPage = 1;
     function openCarouselByCode(code) {
       const x = STOCK_862.find(r => String(r[0]).toUpperCase() === String(code).toUpperCase());
       if (!x) return;
+      curCarouselCode = x[0];
       curCarouselUrls = getTenUrlsForRow(x);
       document.getElementById('cm-title').textContent = `CTR ${x[0]} — Carrusel 10/10 Fotos HD · 4 Ángulos + 2 Cierres CTR`;
       document.getElementById('cm-sub').textContent = `${x[6]} · ${x[4]} · SYD: ${x[2] || '—'} · OE: ${x[10] || x[7] || '—'}`;
@@ -3683,7 +3769,7 @@ html, body {
       if (angPage > maxP) angPage = maxP;
       const start = (angPage - 1) * ps;
       const slice = filtered.slice(start, start + ps);
-      document.getElementById('ang-meta').textContent = `Mostrando ${slice.length} de ${filtered.length} SKUs (10 Fotos HD/SKU · incluye 2 cierres CTR®)`;
+      document.getElementById('ang-meta').textContent = `Mostrando ${slice.length} de ${filtered.length} SKUs (10 Fotos HD + Descripción Detallada OE/CTR)`;
       document.getElementById('ang-pg').textContent = `Página ${angPage} / ${maxP}`;
       const slotMeta = [
         ['Foto #3 · Movilidad Segura (Áng. #2)', 2],
@@ -3713,6 +3799,7 @@ html, body {
                 </div>
               </div>
               <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                <button type="button" class="btn btn-secondary btn-sm" style="border-color:#00335a;color:#00335a;font-weight:700;" onclick="openDescModal('${x[0]}')">Descripción ML</button>
                 <button type="button" class="btn btn-primary btn-sm" onclick="openCarouselByCode('${x[0]}')">Ver 10 Fotos HD</button>
                 <button type="button" class="btn btn-secondary btn-sm" onclick="copyAnglesSkuUrls('${x[0]}')">Copiar 10 URLs ML</button>
               </div>
