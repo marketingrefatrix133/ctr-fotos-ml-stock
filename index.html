@@ -1742,7 +1742,7 @@ html, body {
       <div style="display:flex;align-items:center;gap:12px;min-width:0;">
         <svg class="px-ico" width="22" height="22" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><rect x="8" y="1" width="6" height="4" fill="#111"/><rect x="9" y="2" width="1" height="1" fill="#fff"/><rect x="10" y="5" width="4" height="1" fill="#111"/><rect x="7" y="4" width="3" height="6" fill="#111"/><rect x="5" y="6" width="5" height="5" fill="#111"/><rect x="3" y="8" width="3" height="3" fill="#111"/><rect x="2" y="7" width="1" height="3" fill="#111"/><rect x="1" y="6" width="1" height="2" fill="#111"/><rect x="5" y="11" width="2" height="3" fill="#111"/><rect x="8" y="11" width="2" height="3" fill="#111"/><rect x="5" y="14" width="3" height="1" fill="#111"/><rect x="8" y="14" width="3" height="1" fill="#111"/><rect x="10" y="7" width="2" height="1" fill="#111"/><rect x="8" y="2" width="1" height="1" fill="#e2e8f0"/><rect x="6" y="7" width="1" height="1" fill="#e2e8f0"/><rect x="4" y="9" width="1" height="1" fill="#e2e8f0"/></svg>
         <div>
-          <div style="font-size:11px;font-weight:800;letter-spacing:0.06em;color:var(--ink-navy);text-transform:uppercase;">LISTO PARA PUBLICAR EN MERCADO LIBRE MÉXICO · v8.2 SIN SYD</div>
+          <div style="font-size:11px;font-weight:800;letter-spacing:0.06em;color:var(--ink-navy);text-transform:uppercase;">LISTO PARA PUBLICAR EN MERCADO LIBRE MÉXICO · v8.3 SOLO NÚMERO DE PARTE (SIN SYD)</div>
           <div style="font-size:15.5px;font-weight:800;color:var(--ink-navy);letter-spacing:-0.02em;display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
             <span>862 Productos En Stock · 9 Fotos HD Sin SYD + OE</span>
             <span class="ml-free-tag"><svg class="px-ico" width="14" height="14" viewBox="0 0 12 14" shape-rendering="crispEdges" aria-hidden="true"><rect x="6" y="0" width="3" height="2" fill="#00a650"/><rect x="4" y="2" width="4" height="2" fill="#00a650"/><rect x="2" y="4" width="5" height="2" fill="#00a650"/><rect x="1" y="6" width="10" height="2" fill="#00a650"/><rect x="5" y="8" width="5" height="2" fill="#00a650"/><rect x="4" y="10" width="4" height="2" fill="#00a650"/><rect x="3" y="12" width="3" height="2" fill="#00a650"/></svg> FULL LISTO</span>
@@ -1883,7 +1883,7 @@ html, body {
                   <input type="text" id="tpl-ctr-code" class="input mono" value="CA0032" oninput="drawTemplate()" />
                 </div>
                 <div class="field">
-                  <label for="tpl-syd-code" style="color:#64748b;">Referencia SYD (oculta en imágenes por defecto)</label>
+                  <label for="tpl-syd-code" style="color:#111111;">Número de parte / Referencia (se imprime en NEGRO, sin siglas SYD)</label>
                   <input type="text" id="tpl-syd-code" class="input mono" value="48530-3S125" oninput="drawTemplate()" />
                 </div>
               </div>
@@ -1907,11 +1907,11 @@ html, body {
               <div style="display:grid;gap:6px;padding-top:4px;">
                 <label class="check-row">
                   <input type="checkbox" id="tpl-show-oe" checked onchange="drawTemplate()" />
-                  <span>Mostrar código de equipo original <strong>OE</strong> (<span class="mono">referenciasOE</span>) en negro debajo de CTR</span>
+                  <span>Mostrar código de equipo original <strong>OE</strong> (<span class="mono">referenciasOE</span>) en negro</span>
                 </label>
                 <label class="check-row">
                   <input type="checkbox" id="tpl-show-empty-syd" onchange="drawTemplate()" />
-                  <span>Incluir código <strong>SYD</strong> en la imagen (desactivado por defecto)</span>
+                  <span>Mostrar iniciales <strong>SYD</strong> antes del número (desactivado por defecto: solo sale el número)</span>
                 </label>
                 <label class="check-row">
                   <input type="checkbox" id="tpl-include-old" onchange="drawTemplate()" />
@@ -2649,15 +2649,15 @@ html, body {
       const incOld = document.getElementById('tpl-include-old').checked && curOldCode && curOldCode.toUpperCase() !== ctr;
       const codeSeg = incOld ? `${ctr} (${curOldCode.toUpperCase()})` : ctr;
       const veh = (document.getElementById('tpl-vehicle').value || '').trim();
-      const syd = (document.getElementById('tpl-syd-code').value || '').trim();
+      const sydClean = (document.getElementById('tpl-syd-code').value || '').trim().replace(/^SYD\b[\s:-]*/i, '').trim();
       const oeRaw = (document.getElementById('tpl-oe-code').value || '').trim().replace(/^(?:OE|OEM)\s*[:\-]?\s*/i, '');
       const foot = (document.getElementById('tpl-footer').value || 'Equipo Original').trim();
-      const showSyd = document.getElementById('tpl-show-empty-syd').checked;
+      const showSydPrefix = document.getElementById('tpl-show-empty-syd').checked;
       const showOe = document.getElementById('tpl-show-oe').checked;
       const bold = document.getElementById('tpl-bold-codes').checked;
 
       const line1 = `Código CTR ${codeSeg}${veh ? ' ' + veh : ''}`.trim();
-      const line2 = (showSyd && syd) ? `SYD ${syd}` : '';
+      const line2 = sydClean ? (showSydPrefix ? `SYD ${sydClean}` : sydClean) : '';
       const lineOe = (showOe && oeRaw) ? `OE ${oeRaw}` : '';
 
       const lines = [{ text: line1, color: '#e02b27', maxPx: line2 && lineOe ? 44 : 48, bold }];
@@ -2755,7 +2755,7 @@ html, body {
       ];
     }
     const getNineUrlsForRow = getTenUrlsForRow;
-    function _previewBust(u) { return u + (u.includes('?') ? '&' : '?') + 'v=81'; }
+    function _previewBust(u) { return u + (u.includes('?') ? '&' : '?') + 'v=83'; }
     function selectCarouselPhoto(i) {
       if (!curCarouselUrls[i]) return;
       document.getElementById('cm-main').src = _previewBust(curCarouselUrls[i]);
@@ -3398,8 +3398,8 @@ html, body {
         ? bgOrDark
         : { drawTopLogos: true, badgeMode: bgOrDark ? 'bottom_dark' : 'bottom_light' };
       const ctr = (document.getElementById('tpl-ctr-code').value || '').trim().toUpperCase();
-      const syd = (document.getElementById('tpl-syd-code').value || '').trim();
-      const showSyd = !!(document.getElementById('tpl-show-empty-syd') && document.getElementById('tpl-show-empty-syd').checked);
+      const sydClean = (document.getElementById('tpl-syd-code').value || '').trim().replace(/^SYD\b[\s:-]*/i, '').trim();
+      const showSydPrefix = !!(document.getElementById('tpl-show-empty-syd') && document.getElementById('tpl-show-empty-syd').checked);
       const oe = (document.getElementById('tpl-oe-code').value || '').trim();
       const veh = (document.getElementById('tpl-vehicle').value || '').trim();
       const foot = (document.getElementById('tpl-footer').value || 'Equipo Original').trim();
@@ -3419,7 +3419,10 @@ html, body {
 
       if (ctr) {
         const parts = [];
-        if (showSyd && syd) parts.push('SYD: ' + syd.split('/')[0].trim());
+        if (sydClean) {
+          const refTok = sydClean.split('/')[0].trim();
+          parts.push(showSydPrefix ? ('SYD: ' + refTok) : refTok);
+        }
         if (oe) parts.push('OE: ' + oe.split('/')[0].trim());
         const subText = parts.join('   |   ') || 'Calidad Equipo Original (OE)';
 
