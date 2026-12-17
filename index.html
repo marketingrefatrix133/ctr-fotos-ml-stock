@@ -1907,11 +1907,11 @@ html, body {
               <div style="display:grid;gap:6px;padding-top:4px;">
                 <label class="check-row">
                   <input type="checkbox" id="tpl-show-oe" checked onchange="drawTemplate()" />
-                  <span>Mostrar código de equipo original <strong>OE</strong> (<span class="mono">referenciasOE</span>) en negro debajo de SYD</span>
+                  <span>Mostrar código de equipo original <strong>OE</strong> (<span class="mono">referenciasOE</span>) en negro debajo de CTR</span>
                 </label>
                 <label class="check-row">
-                  <input type="checkbox" id="tpl-show-empty-syd" checked onchange="drawTemplate()" />
-                  <span>Mostrar la palabra <strong>SYD</strong> en negro aunque todavía no tenga número SYD capturado</span>
+                  <input type="checkbox" id="tpl-show-empty-syd" onchange="drawTemplate()" />
+                  <span>Incluir código <strong>SYD</strong> en la imagen (desactivado por defecto)</span>
                 </label>
                 <label class="check-row">
                   <input type="checkbox" id="tpl-include-old" onchange="drawTemplate()" />
@@ -1919,7 +1919,7 @@ html, body {
                 </label>
                 <label class="check-row">
                   <input type="checkbox" id="tpl-bold-codes" onchange="drawTemplate()" />
-                  <span>Usar tipografía Semibold en códigos CTR y SYD</span>
+                  <span>Usar tipografía Semibold en códigos CTR y OE</span>
                 </label>
                 <label class="check-row">
                   <input type="checkbox" id="tpl-all-photos" />
@@ -2128,8 +2128,8 @@ html, body {
             <div style="font-size:12px;color:#334155;margin-top:2px;">Cada publicación en Excel y en Mercado Libre cierra automáticamente con <strong>Foto #8 (Confirma Compatibilidad)</strong> y <strong>Foto #9 (Presente en 1 de cada 3 Vehículos · OE Est. 1952)</strong>.</div>
           </div>
           <div style="display:flex;gap:8px;align-items:center;">
-            <img src="https://raw.githubusercontent.com/marketingrefatrix133/ctr-fotos-ml-stock/main/shared/CTR_Cierre_01_Confirma_Compatibilidad_1200x1200.jpg?v=78" alt="Foto #8 Confirma Compatibilidad" style="width:68px;height:68px;object-fit:cover;border-radius:6px;border:1.5px solid #c8102e;cursor:zoom-in;" onclick="document.getElementById('lb-title').textContent='Foto #8 de 9 (Fija al final en todos los SKUs) — Confirma Compatibilidad';document.getElementById('lb-img').src=this.src;document.getElementById('lightbox').classList.add('open');" />
-            <img src="https://raw.githubusercontent.com/marketingrefatrix133/ctr-fotos-ml-stock/main/shared/CTR_Cierre_02_1deCada3_Vehiculos_OE_1200x1200.jpg?v=78" alt="Foto #9 1 de Cada 3 Vehículos" style="width:68px;height:68px;object-fit:cover;border-radius:6px;border:1.5px solid #c8102e;cursor:zoom-in;" onclick="document.getElementById('lb-title').textContent='Foto #9 de 9 (Fija al final en todos los SKUs) — Presente en 1 de Cada 3 Vehículos';document.getElementById('lb-img').src=this.src;document.getElementById('lightbox').classList.add('open');" />
+            <img src="https://marketingrefatrix133.github.io/ctr-fotos-ml-stock/shared/CTR_Cierre_01_Confirma_Compatibilidad_1200x1200.jpg?v=81" alt="Foto #8 Confirma Compatibilidad" style="width:68px;height:68px;object-fit:cover;border-radius:6px;border:1.5px solid #c8102e;cursor:zoom-in;" onclick="document.getElementById('lb-title').textContent='Foto #8 de 9 (Fija al final en todos los SKUs) — Confirma Compatibilidad';document.getElementById('lb-img').src=this.src;document.getElementById('lightbox').classList.add('open');" />
+            <img src="https://marketingrefatrix133.github.io/ctr-fotos-ml-stock/shared/CTR_Cierre_02_1deCada3_Vehiculos_OE_1200x1200.jpg?v=81" alt="Foto #9 1 de Cada 3 Vehículos" style="width:68px;height:68px;object-fit:cover;border-radius:6px;border:1.5px solid #c8102e;cursor:zoom-in;" onclick="document.getElementById('lb-title').textContent='Foto #9 de 9 (Fija al final en todos los SKUs) — Presente en 1 de Cada 3 Vehículos';document.getElementById('lb-img').src=this.src;document.getElementById('lightbox').classList.add('open');" />
           </div>
         </div>
 
@@ -2657,13 +2657,13 @@ html, body {
       const bold = document.getElementById('tpl-bold-codes').checked;
 
       const line1 = `Código CTR ${codeSeg}${veh ? ' ' + veh : ''}`.trim();
-      const line2 = syd ? `SYD ${syd}` : (showSyd ? 'SYD' : '');
+      const line2 = (showSyd && syd) ? `SYD ${syd}` : '';
       const lineOe = (showOe && oeRaw) ? `OE ${oeRaw}` : '';
 
-      const lines = [{ text: line1, color: '#e02b27', maxPx: lineOe ? 44 : 48, bold }];
+      const lines = [{ text: line1, color: '#e02b27', maxPx: line2 && lineOe ? 44 : 48, bold }];
       if (line2) lines.push({ text: line2, color: '#111111', maxPx: lineOe ? 42 : 46, bold });
-      if (lineOe) lines.push({ text: lineOe, color: '#111111', maxPx: 38, bold });
-      if (foot) lines.push({ text: foot, color: '#111111', maxPx: lineOe ? 38 : 44, bold: false });
+      if (lineOe) lines.push({ text: lineOe, color: '#111111', maxPx: line2 ? 38 : 42, bold });
+      if (foot) lines.push({ text: foot, color: '#111111', maxPx: line2 && lineOe ? 38 : 44, bold: false });
 
       const stepY = lines.length >= 4 ? 50 : 62;
       let curY = 1156 - (lines.length - 1) * stepY;
@@ -2713,9 +2713,9 @@ html, body {
     }
 
 
-    // v7.5 9-Photo Live HD Carousel Modal (incluye los 4 fondos oficiales CTR® con pieza 100% idéntica)
-    const GH_RAW_V7 = "https://raw.githubusercontent.com/marketingrefatrix133/ctr-fotos-ml-stock/main";
-    const GH_FONDOS_V7 = "https://raw.githubusercontent.com/marketingrefatrix133/ctr-fotos-fondos-ml/main";
+    // v8.1 9-Photo Live HD Carousel Modal (sin SYD + 4 fondos oficiales CTR® + CDN rápido github.io)
+    const GH_RAW_V7 = "https://marketingrefatrix133.github.io/ctr-fotos-ml-stock";
+    const GH_FONDOS_V7 = "https://marketingrefatrix133.github.io/ctr-fotos-fondos-ml";
     const CAT_ASCII_V7 = {
       'Terminales_Dirección': 'Terminales_Direccion',
       'Tornillos_Estabilizadores': 'Tornillos_Estabilizadores',
@@ -2755,11 +2755,11 @@ html, body {
       ];
     }
     const getNineUrlsForRow = getTenUrlsForRow;
-    function _previewBust(u) { return u + (u.includes('?') ? '&' : '?') + 'v=78'; }
+    function _previewBust(u) { return u + (u.includes('?') ? '&' : '?') + 'v=81'; }
     function selectCarouselPhoto(i) {
       if (!curCarouselUrls[i]) return;
       document.getElementById('cm-main').src = _previewBust(curCarouselUrls[i]);
-      document.getElementById('cm-caption').textContent = `Foto #${i + 1} de 9 · ${CAROUSEL_LABELS[i]} (1200×1200 JPG · Catálogo CTR sin portada blanca)`;
+      document.getElementById('cm-caption').textContent = `Foto #${i + 1} de 9 · ${CAROUSEL_LABELS[i]} (1200×1200 JPG · Catálogo CTR sin SYD)`;
       document.querySelectorAll('#cm-thumbs button').forEach((b, idx) => {
         b.style.borderColor = idx === i ? '#c8102e' : '#d8e0ec';
         b.style.boxShadow = idx === i ? '0 0 0 2px rgba(200,16,46,.22)' : 'none';
@@ -2768,7 +2768,7 @@ html, body {
     let curCarouselCode = '';
     let DESC_862_MAP = null;
     let DESC_862_PROMISE = null;
-    const DESC_862_URL = 'https://raw.githubusercontent.com/marketingrefatrix133/ctr-fotos-ml-stock/main/data/descripciones_862.json?v=79';
+    const DESC_862_URL = 'https://marketingrefatrix133.github.io/ctr-fotos-ml-stock/data/descripciones_862.json?v=81';
 
     function loadDescriptions862() {
       if (DESC_862_MAP) return Promise.resolve(DESC_862_MAP);
